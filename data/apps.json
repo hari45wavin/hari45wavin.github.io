@@ -26,6 +26,26 @@
       "minOs": "Android 8.0+ (API 26)"
     },
     {
+      "id": "attendance-tracker",
+      "name": "Attendance Tracker",
+      "platform": "Android",
+      "category": "Education",
+      "language": "Kotlin & Jetpack Compose",
+      "version": "1.3.2",
+      "size": "2.6 MB",
+      "license": "Personal Use (Source-Available)",
+      "featured": false,
+      "summary": "Offline-first Android attendance tracker with exact end-of-class alerts, interactive Pending Classes widget, AI timetable import, and integer skip/recovery math.",
+      "pageUrl": "/attendance-tracker/",
+      "repo": "hari45wavin/attendance-tracker",
+      "repoUrl": "https://github.com/hari45wavin/attendance-tracker",
+      "downloadUrl": "/attendance-tracker/download/",
+      "directApkUrl": "https://github.com/hari45wavin/attendance-tracker/releases/latest/download/attendance-tracker-v1.3.2-release.apk",
+      "releaseUrl": "https://github.com/hari45wavin/attendance-tracker/releases/latest",
+      "sha256": "8027077c7d86c1af6390bd077f94ae067ef5af104b2a55c7d92824f300693349",
+      "minOs": "Android 8.0+ (API 26)"
+    },
+    {
       "id": "archivetune-desktop",
       "name": "ArchiveTune Desktop",
       "platform": "Desktop",

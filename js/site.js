@@ -345,7 +345,7 @@
 
         const actions = document.createElement("div");
         actions.className = "app-band-actions";
-        if (app.id === "stillness") {
+        if (app.pageUrl && app.pageUrl.startsWith("/")) {
           const dl = document.createElement("a");
           dl.href = app.downloadUrl;
           dl.className = "btn btn-primary";

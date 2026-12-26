@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attendance Tracker — Offline Android Attendance App</title>
+  <meta name="description" content="Track college class attendance with exact end-of-class alerts, an interactive home screen widget, AI timetable scanning, and exact integer bunk/recovery math. Free for personal use." />
+  <meta property="og:title" content="Attendance Tracker — Offline Android Attendance App" />
+  <meta property="og:description" content="Exact end-of-class alerts, interactive Pending Classes widget, AI timetable import, and local Room SQLite storage." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body data-app="attendance-tracker">
+  <header class="site-header">
+    <a href="./" class="wordmark" aria-label="Attendance Tracker home">
+      <img src="assets/logo.png" alt="" class="wordmark-icon" width="24" height="24" />
+      <span>Attendance Tracker</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/">All apps</a>
+      <a href="#showcase">Try it</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Light mode</button>
+      <a href="download/" class="btn btn-primary">Download</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-label="Attendance Tracker overview">
+      <div class="hero-copy reveal">
+        <h1 class="hero-title">Know every class before it counts</h1>
+        <p class="hero-sub">A local-first Android app with exact end-of-class alerts, a one-tap home screen widget, photo or PDF timetable scanning, and exact skip or recovery math. Zero ads and zero accounts.</p>
+        <div class="hero-cta-row">
+          <a href="download/" class="btn btn-primary"><span>Download <span data-release-version>v1.3.2</span></span></a>
+          <a href="https://github.com/hari45wavin/attendance-tracker" class="text-link" target="_blank" rel="noopener">View source <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-meta">
+          <span data-release-version>v1.3.2</span> · <span data-release-size>2.6 MB</span> · Android 8.0+ · Free personal use
+        </p>
+      </div>
+
+      <div class="hero-stage reveal">
+        <div class="hero-backdrop" aria-hidden="true">
+          <img src="assets/campus-books.jpg" alt="Open textbook pages arranged in a monochrome grid" width="1400" height="900" />
+          <div class="hero-backdrop-scrim"></div>
+        </div>
+
+        <!-- Live Interactive Attendance Tracker Dashboard Fragment -->
+        <div class="app-phone" data-ui aria-label="Interactive Attendance Tracker dashboard preview">
+          <div class="app-phone-bar">
+            <div class="app-phone-brand">
+              <img src="assets/logo.png" alt="" width="20" height="20" />
+              <span>Attendance Tracker</span>
+            </div>
+            <span class="app-phone-clock" data-live-clock>09:42</span>
+          </div>
+
+          <div class="overall-card">
+            <span class="overall-k">Overall attendance</span>
+            <div class="overall-row">
+              <span class="overall-pct" id="demo-overall-pct">78.3%</span>
+              <span class="overall-sub" id="demo-overall-sub">18 / 23 attended</span>
+            </div>
+            <div class="overall-bar" aria-hidden="true">
+              <div class="overall-bar-fill" id="demo-overall-fill" style="width: 78.3%;"></div>
+            </div>
+          </div>
+
+          <div class="phone-queue-head">
+            <span>Today's classes</span>
+            <button type="button" class="reset-link" data-reset-queue>Reset</button>
+          </div>
+
+          <div class="queue-list" id="demo-queue"></div>
+
+          <div class="phone-status-line" id="demo-overall-status">Can skip 1 class · Target 75%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE SYNC SHOWCASE: WIDGET + NOTIFICATION -->
+    <section class="section" id="showcase" aria-labelledby="showcase-title">
+      <div class="section-head reveal">
+        <h2 class="section-title" id="showcase-title">Log in one tap from anywhere</h2>
+        <p class="section-lead">Tap Yes, No, or Cancelled on the Dashboard above, the Glance home screen widget, or the stacked notification card. Every surface stays in sync instantly, just like the Android app.</p>
+      </div>
+
+      <div class="sync-grid">
+        <article class="sync-panel reveal">
+          <div class="sync-copy">
+            <h3>Interactive home screen widget</h3>
+            <p>Built with Jetpack Glance. Pending classes stay right on your launcher so you can record attendance without opening the app.</p>
+          </div>
+          <div class="widget-frame" data-ui aria-label="Interactive Pending Classes home screen widget">
+            <div class="widget-head">
+              <span class="widget-title">Pending Classes</span>
+              <span class="widget-count" id="demo-widget-count">2 pending</span>
+            </div>
+            <div id="demo-widget-list"></div>
+          </div>
+        </article>
+
+        <article class="sync-panel is-accent reveal">
+          <div class="sync-copy">
+            <h3>Persistent end-of-class alerts</h3>
+            <p>AlarmManager fires at the exact minute each lecture ends. Unanswered alerts stack until you tap Yes, No, or Cancelled.</p>
+          </div>
+          <div class="notif-stack" data-ui id="demo-notif-stack" aria-label="Interactive end-of-class notification preview"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXACT INTEGER CALCULATOR -->
+    <section class="section" id="calculator" aria-labelledby="calc-title">
+      <div class="section-head reveal">
+        <h2 class="section-title" id="calc-title">Exact skip and recovery math</h2>
+        <p class="section-lead">Try the same integer formula used inside AttendanceCalculator.kt. Cancelled lectures are excluded from conducted totals so rounding never lies to you.</p>
+      </div>
+
+      <div class="calc-wrap reveal" data-ui>
+        <div class="calc-controls">
+          <div class="calc-field">
+            <div class="calc-label-row">
+              <label for="calc-conducted">Conducted classes</label>
+              <span class="calc-val" id="val-conducted">24</span>
+            </div>
+            <input type="range" id="calc-conducted" class="calc-range" min="0" max="120" value="24" />
+          </div>
+
+          <div class="calc-field">
+            <div class="calc-label-row">
+              <label for="calc-attended">Attended classes</label>
+              <span class="calc-val" id="val-attended">19</span>
+            </div>
+            <input type="range" id="calc-attended" class="calc-range" min="0" max="24" value="19" />
+          </div>
+
+          <div class="calc-field">
+            <div class="calc-label-row">
+              <label for="calc-cancelled">Cancelled classes (ignored)</label>
+              <span class="calc-val" id="val-cancelled">2</span>
+            </div>
+            <input type="range" id="calc-cancelled" class="calc-range" min="0" max="30" value="2" />
+          </div>
+
+          <div class="calc-field">
+            <div class="calc-label-row">
+              <label for="calc-target">Target percentage</label>
+              <span class="calc-val" id="val-target">75%</span>
+            </div>
+            <input type="range" id="calc-target" class="calc-range" min="50" max="100" value="75" />
+            <div class="target-presets" role="group" aria-label="Target presets">
+              <button type="button" class="preset-btn is-active" data-target-preset="75">75%</button>
+              <button type="button" class="preset-btn" data-target-preset="80">80%</button>
+              <button type="button" class="preset-btn" data-target-preset="85">85%</button>
+              <button type="button" class="preset-btn" data-target-preset="90">90%</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-output" aria-live="polite">
+          <div class="calc-pct" id="calc-pct">79.2%</div>
+          <div class="calc-standing" id="calc-standing">Can skip 1 class</div>
+          <p class="calc-breakdown" id="calc-breakdown">19 attended of 24 conducted (2 cancelled ignored). Target: 75%.</p>
+          <p class="calc-formula">Uses exact integer cross-multiplication with no floating-point drift.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI TIMETABLE IMPORT FLOW -->
+    <section class="section" id="import" aria-labelledby="import-title">
+      <div class="section-head reveal">
+        <h2 class="section-title" id="import-title">Scan a timetable, keep full control</h2>
+        <p class="section-lead">Upload a photo, screenshot, or PDF of your weekly timetable. Nothing writes to your database until you review and approve every extracted slot.</p>
+      </div>
+
+      <div class="import-panel reveal" data-ui>
+        <div class="import-tabs" role="tablist" aria-label="Timetable import stages">
+          <button type="button" class="import-tab is-active" data-import-tab="scan" role="tab" aria-selected="true">Read image or PDF</button>
+          <button type="button" class="import-tab" data-import-tab="review" role="tab" aria-selected="false">Review and edit every slot</button>
+          <button type="button" class="import-tab" data-import-tab="saved" role="tab" aria-selected="false">Save locally and set alarms</button>
+        </div>
+
+        <div class="import-stage">
+          <div id="import-stage-rows"></div>
+          <p class="calc-formula" id="import-stage-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="section-head reveal">
+        <h2 class="section-title" id="features-title">Built for a real semester</h2>
+        <p class="section-lead">Everything lives natively on Android in Kotlin, Jetpack Compose, Material 3, Room, AlarmManager, and Jetpack Glance.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-cell is-tall reveal">
+          <h3>Mid-semester baselines</h3>
+          <p>Already halfway through the term? Enter your current attended, conducted, and cancelled counts per subject without backfilling old dates.</p>
+        </article>
+        <article class="feature-cell reveal">
+          <h3>Monthly heatmap calendar</h3>
+          <p>Open any subject to inspect its month-by-month calendar. Tap any date to edit an existing entry or log an extra makeup class.</p>
+        </article>
+        <article class="feature-cell is-tall reveal">
+          <h3>Reboot-safe alarms</h3>
+          <p>RescheduleAlarmsReceiver restores your exact end-of-class triggers automatically after reboots, clock changes, or permission grants.</p>
+        </article>
+        <article class="feature-cell reveal">
+          <h3>Encrypted BYOK keys</h3>
+          <p>Paste your own Groq, OpenRouter fallback, or Gemini key for timetable scanning. Keys stay encrypted on-device with Android Keystore AES/GCM.</p>
+        </article>
+        <article class="feature-cell is-tall reveal">
+          <h3>Offline JSON backup</h3>
+          <p>Export and restore subjects, weekly slots, and logs via Android Storage Access Framework. API keys are strictly excluded from every export.</p>
+        </article>
+        <article class="feature-cell reveal">
+          <h3>Material 3 emerald theme</h3>
+          <p>Supports light and dark emerald palettes plus optional Android 12+ Material You dynamic color, with zero cloud accounts or analytics.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- LICENSE -->
+    <section class="section" id="license" aria-labelledby="license-title">
+      <div class="section-head reveal">
+        <h2 class="section-title" id="license-title">Free for you, protected from resale</h2>
+        <p class="section-lead">The source code is public so you can audit privacy and build locally, but Attendance Tracker is not released under MIT.</p>
+      </div>
+
+      <div class="license-grid">
+        <article class="license-col is-highlight reveal">
+          <h3>Personal use is free</h3>
+          <p>Students and educators can use Attendance Tracker at no cost with zero ads or subscriptions.</p>
+          <ul class="plain-list">
+            <li>Download and install the APK on your personal devices</li>
+            <li>Read and inspect the public Kotlin source code</li>
+            <li>Compile locally for your own non-commercial use</li>
+          </ul>
+        </article>
+
+        <article class="license-col reveal">
+          <h3>Forks require a license</h3>
+          <p>Creating derivative apps, redistributing builds, or any commercial use requires written permission and a paid license.</p>
+          <ul class="plain-list">
+            <li>No public forks or rebranded app store uploads</li>
+            <li>No redistribution or mirroring of APKs without approval</li>
+            <li>No commercial, ad-supported, or paid bundling</li>
+          </ul>
+          <div>
+            <a href="https://github.com/hari45wavin/attendance-tracker/blob/main/LICENSE" class="text-link" target="_blank" rel="noopener">Read full license <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head reveal">
+        <h2 class="section-title" id="faq-title">Questions before installing</h2>
+        <p class="section-lead">Straight answers about theming, integer math, privacy, optional AI keys, and licensing.</p>
+      </div>
+
+      <div class="faq-layout reveal">
+        <div class="faq-index" id="faq-index" aria-label="Frequently asked questions"></div>
+        <div class="faq-answer" aria-live="polite">
+          <h3 id="faq-answer-title"></h3>
+          <p id="faq-answer-body"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" aria-label="Download call to action">
+      <div class="cta-band">
+        <div class="cta-copy reveal">
+          <div>
+            <h2>Ready for this semester?</h2>
+            <p>Grab the verified Android release APK, inspect permissions, and follow the quick setup guide.</p>
+          </div>
+          <div class="hero-cta-row">
+            <a href="download/" class="btn btn-primary">Go to download</a>
+            <a href="https://github.com/hari45wavin/attendance-tracker/releases/latest" class="text-link" target="_blank" rel="noopener">GitHub Releases <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="cta-photo reveal">
+          <img src="assets/campus-books.jpg" alt="Open textbook pages arranged in a quiet monochrome grid" width="1400" height="900" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="f-tile f-wordmark">
+      <div class="f-label">hari45wavin · Android</div>
+      <div class="f-brand-name">Attendance Tracker</div>
+      <p class="f-note">Source-available personal use license. Commercial license required for forks or redistribution.</p>
+    </div>
+
+    <div class="f-tile f-accent">
+      <div class="f-label">Latest release</div>
+      <div class="f-big"><span data-release-version>v1.3.2</span> · <span data-release-size>2.6 MB</span></div>
+      <a href="download/" class="f-label" style="text-decoration: underline; text-underline-offset: 4px;">Download &amp; verify →</a>
+    </div>
+
+    <div class="f-tile">
+      <div class="f-label">Explore</div>
+      <nav class="f-links" aria-label="Footer">
+        <a href="/">All apps</a>
+        <a href="download/">Download APK</a>
+        <a href="https://github.com/hari45wavin/attendance-tracker" target="_blank" rel="noopener">GitHub repository</a>
+        <a href="https://github.com/hari45wavin/attendance-tracker/blob/main/LICENSE" target="_blank" rel="noopener">License terms</a>
+      </nav>
+    </div>
+
+    <div class="f-tile">
+      <div class="f-label">Local time</div>
+      <div class="f-big" data-live-clock>09:42</div>
+      <p class="f-note">No trackers · 100% local Room SQLite</p>
+    </div>
+
+    <div class="f-tile">
+      <div class="f-label">Built with</div>
+      <div class="f-big">Kotlin &amp; Compose</div>
+      <p class="f-note">Material 3 · Room · Glance · AlarmManager</p>
+    </div>
+
+    <div class="f-tile">
+      <div class="f-label">Author</div>
+      <div class="f-big">Hariom Joshi</div>
+      <a href="https://github.com/hari45wavin" class="f-label" target="_blank" rel="noopener">@hari45wavin →</a>
+    </div>
+
+    <div class="f-tile">
+      <div class="f-label">Photography</div>
+      <p class="f-note">Monochrome book grid by Patrick Tomasso via Unsplash.</p>
+      <a href="https://unsplash.com/photos/Oaqk7qqNh_c" class="f-label" target="_blank" rel="noopener">Source photo →</a>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hari45wavin.github.io/sitemap.xml

@@ -317,63 +317,157 @@
 
   /* 10. Dynamic App Hub Catalog from data/apps.json */
   const catalogList = document.getElementById("app-catalog-list");
+  const experimentsList = document.getElementById("experiments-list");
+  const switcherTabs = Array.from(document.querySelectorAll("[data-switch-app]"));
+
+  function setupSwitcher(allApps) {
+    if (!switcherTabs.length) return;
+    const nameEl = document.getElementById("sw-name");
+    const badgeEl = document.getElementById("sw-badge");
+    const descEl = document.getElementById("sw-desc");
+    const stat1k = document.getElementById("sw-stat-1-k");
+    const stat1v = document.getElementById("sw-stat-1-v");
+    const stat2k = document.getElementById("sw-stat-2-k");
+    const stat2v = document.getElementById("sw-stat-2-v");
+    const stat3k = document.getElementById("sw-stat-3-k");
+    const stat3v = document.getElementById("sw-stat-3-v");
+    const primaryBtn = document.getElementById("sw-primary");
+    const secondaryBtn = document.getElementById("sw-secondary");
+
+    function showApp(id) {
+      const app = allApps.find((a) => a.id === id);
+      if (!app) return;
+      switcherTabs.forEach((t) => {
+        const active = t.dataset.switchApp === id;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      if (nameEl) nameEl.textContent = app.name;
+      if (badgeEl) badgeEl.textContent = app.platform;
+      if (descEl) descEl.textContent = app.summary;
+      if (stat1k) stat1k.textContent = "Version";
+      if (stat1v) stat1v.textContent = app.version;
+      if (stat2k) stat2k.textContent = app.downloads ? "Downloads" : "License";
+      if (stat2v) stat2v.textContent = app.downloads ? app.downloads.toLocaleString() : (app.license === "Personal Use (Source-Available)" ? "Personal Use" : app.license);
+      if (stat3k) stat3k.textContent = app.stars ? "Stars" : "Size";
+      if (stat3v) stat3v.textContent = app.stars ? String(app.stars) : app.size;
+      if (primaryBtn) {
+        primaryBtn.href = app.pageUrl;
+        primaryBtn.textContent = `Explore ${app.name.split(" ")[0]}`;
+      }
+      if (secondaryBtn) {
+        secondaryBtn.href = app.downloadUrl;
+        secondaryBtn.textContent = "Download";
+      }
+    }
+
+    switcherTabs.forEach((tab) => {
+      tab.addEventListener("click", () => showApp(tab.dataset.switchApp));
+    });
+  }
+
   if (catalogList) {
     const tabs = Array.from(document.querySelectorAll(".platform-tab"));
     let allApps = [];
     let currentFilter = "All";
 
+    function renderRow(app) {
+      const band = document.createElement("article");
+      band.className = "app-band";
+      const meta = document.createElement("div");
+      meta.className = "app-band-meta";
+      const extra = app.downloads
+        ? `${app.downloads.toLocaleString()} dl`
+        : app.version;
+      meta.textContent = `${app.platform} · ${extra}`;
+
+      const body = document.createElement("div");
+      const title = document.createElement("h3");
+      title.className = "app-band-title";
+      title.textContent = app.name;
+      const desc = document.createElement("p");
+      desc.className = "app-band-desc";
+      desc.textContent = `${app.summary} (${app.language} · ${app.license})`;
+      body.append(title, desc);
+
+      const actions = document.createElement("div");
+      actions.className = "app-band-actions";
+      if (app.pageUrl && app.pageUrl.startsWith("/")) {
+        const dl = document.createElement("a");
+        dl.href = app.downloadUrl;
+        dl.className = "btn btn-primary";
+        dl.textContent = "Download";
+        const details = document.createElement("a");
+        details.href = app.pageUrl;
+        details.className = "btn btn-ghost";
+        details.textContent = "Explore";
+        actions.append(details, dl);
+      } else {
+        const open = document.createElement("a");
+        open.href = app.pageUrl;
+        open.className = "btn btn-ghost";
+        open.target = "_blank";
+        open.rel = "noopener";
+        open.textContent = app.version !== "Source" ? "Get release" : "View repo";
+        actions.append(open);
+      }
+
+      band.append(meta, body, actions);
+      return band;
+    }
+
     function renderCatalog() {
+      const mainApps = allApps.filter((a) => a.tier !== "experiment");
+      const expApps = allApps.filter((a) => a.tier === "experiment");
+
       const visible = currentFilter === "All"
-        ? allApps
-        : allApps.filter((a) => a.platform === currentFilter);
+        ? mainApps
+        : mainApps.filter((a) => a.platform === currentFilter);
+
       catalogList.innerHTML = "";
-      visible.forEach((app) => {
-        const band = document.createElement("article");
-        band.className = "app-band";
-        const meta = document.createElement("div");
-        meta.className = "app-band-meta";
-        meta.textContent = `${app.platform} · ${app.version}`;
+      if (visible.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "f-small";
+        empty.textContent = "No apps in this category yet.";
+        catalogList.appendChild(empty);
+      } else {
+        visible.forEach((app) => catalogList.appendChild(renderRow(app)));
+      }
 
-        const body = document.createElement("div");
-        const title = document.createElement("h3");
-        title.className = "app-band-title";
-        title.textContent = app.name;
-        const desc = document.createElement("p");
-        desc.className = "app-band-desc";
-        desc.textContent = app.summary;
-        body.append(title, desc);
+      if (experimentsList) {
+        experimentsList.innerHTML = "";
+        expApps.forEach((app) => {
+          const row = document.createElement("article");
+          row.className = "exp-row";
+          const copy = document.createElement("div");
+          const h = document.createElement("h3");
+          h.className = "exp-name";
+          h.textContent = `${app.name} · ${app.language}`;
+          const p = document.createElement("p");
+          p.className = "exp-desc";
+          p.textContent = app.summary;
+          copy.append(h, p);
 
-        const actions = document.createElement("div");
-        actions.className = "app-band-actions";
-        if (app.pageUrl && app.pageUrl.startsWith("/")) {
-          const dl = document.createElement("a");
-          dl.href = app.downloadUrl;
-          dl.className = "btn btn-primary";
-          dl.textContent = "Download";
-          const details = document.createElement("a");
-          details.href = app.pageUrl;
-          details.className = "btn btn-ghost";
-          details.textContent = "Explore";
-          actions.append(details, dl);
-        } else {
-          const open = document.createElement("a");
-          open.href = app.pageUrl;
-          open.className = "btn btn-ghost";
-          open.target = "_blank";
-          open.rel = "noopener";
-          open.textContent = app.version !== "Source" ? "Get release" : "View repo";
-          actions.append(open);
-        }
-
-        band.append(meta, body, actions);
-        catalogList.appendChild(band);
-      });
+          const link = document.createElement("a");
+          link.href = app.repoUrl;
+          link.className = "text-link";
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "View repo →";
+          row.append(copy, link);
+          experimentsList.appendChild(row);
+        });
+      }
     }
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         currentFilter = tab.dataset.platform || "All";
-        tabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
         renderCatalog();
       });
     });
@@ -382,6 +476,7 @@
       .then((r) => r.json())
       .then((data) => {
         allApps = data.apps || [];
+        setupSwitcher(allApps);
         renderCatalog();
       })
       .catch(() => {

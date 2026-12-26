@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>hari45wavin — Personal App Hub</title>
-  <meta name="description" content="Personal open-source app hub by Hariom Joshi. Quiet, local-first software including Stillness minimalist Android launcher, desktop tools, and browser extensions." />
-  <meta property="og:title" content="hari45wavin — Personal App Hub" />
-  <meta property="og:description" content="Quiet, local-first Android apps, desktop tools, and browser extensions without ads, tracking, or subscriptions." />
+  <title>Hariom Joshi (hari45wavin) — Apps &amp; Software Hub</title>
+  <meta name="description" content="Personal profile and app hub of Hariom Joshi (hari45wavin). Local-first Android apps, desktop tools, and browser extensions including Stillness, Attendance Tracker, and ArchiveTune Desktop." />
+  <link rel="canonical" href="https://hari45wavin.github.io/" />
+  <meta property="og:title" content="Hariom Joshi (hari45wavin) — Apps &amp; Software Hub" />
+  <meta property="og:description" content="Quiet, local-first Android apps, desktop software, and Chrome extensions built without ads, tracking, or subscriptions." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hari45wavin.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" />
@@ -23,28 +25,28 @@
       <span>hari45wavin</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/stillness/">Stillness</a>
-      <a href="/attendance-tracker/">Attendance</a>
-      <a href="#catalog">All apps</a>
+      <a href="#featured">Featured</a>
+      <a href="#about">Profile</a>
+      <a href="#catalog">Projects</a>
       <a href="https://github.com/hari45wavin" target="_blank" rel="noopener">GitHub</a>
     </nav>
     <div class="header-actions">
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Warm Paper</button>
-      <a href="/stillness/" class="btn btn-primary">Stillness</a>
+      <a href="#featured" class="btn btn-primary">Explore apps</a>
     </div>
   </header>
 
   <main>
-    <!-- CLEAN HUB HERO + STILLNESS SPOTLIGHT -->
-    <section class="hero" aria-label="App Hub overview">
+    <!-- HERO: PROFILE IDENTITY + INTERACTIVE FLAGSHIP SWITCHER -->
+    <section class="hero" aria-label="Hariom Joshi profile and flagship apps">
       <div class="hero-copy reveal">
-        <h1 class="hero-title">Quiet software, zero noise</h1>
-        <p class="hero-sub">Android apps, desktop tools, and browser extensions by Hariom Joshi. Built without ads, subscriptions, or tracking.</p>
+        <h1 class="hero-title">Quiet apps by Hariom</h1>
+        <p class="hero-sub">Developer from Bikaner, Rajasthan crafting local-first Android apps, cross-platform desktop players, and browser tools. Zero ads, zero tracking.</p>
         <div class="hero-cta-row">
-          <a href="#catalog" class="btn btn-dark">Browse all apps</a>
-          <a href="/stillness/" class="text-link">Explore Stillness <span aria-hidden="true">→</span></a>
+          <a href="#featured" class="btn btn-dark">Explore flagship apps</a>
+          <a href="https://github.com/hari45wavin" class="text-link" target="_blank" rel="noopener">GitHub profile <span aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-meta">7 public projects · Free for personal use · Updated directly from GitHub</p>
+        <p class="hero-meta">8 original projects · 1,162+ desktop downloads · 17 GitHub stars</p>
       </div>
 
       <div class="hero-stage reveal">
@@ -55,59 +57,152 @@
           <img src="assets/pine-mist.jpg" alt="Pine forest dissolving into quiet mist" width="1400" height="900" loading="lazy" />
         </div>
 
-        <article class="spotlight-card" data-ui aria-label="Featured app: Stillness">
-          <div class="spotlight-top">
-            <h2 class="spotlight-name">Stillness</h2>
-            <span class="spotlight-badge">Featured</span>
+        <article class="spotlight-card" data-ui aria-label="Interactive featured app switcher">
+          <div class="switcher-tabs" role="tablist" aria-label="Switch featured app">
+            <button type="button" class="switcher-tab is-active" data-switch-app="stillness" role="tab" aria-selected="true">Stillness</button>
+            <button type="button" class="switcher-tab" data-switch-app="attendance-tracker" role="tab" aria-selected="false">Attendance</button>
+            <button type="button" class="switcher-tab" data-switch-app="archivetune-desktop" role="tab" aria-selected="false">ArchiveTune</button>
           </div>
-          <p class="spotlight-desc">A text-only minimalist Android launcher with a circular battery ring, mindful launch delays, Slide to block, notification filtering, monochrome mode, and local DNS website blocking.</p>
+
+          <div class="spotlight-top">
+            <h2 class="spotlight-name" id="sw-name">Stillness</h2>
+            <span class="spotlight-badge" id="sw-badge">Android</span>
+          </div>
+          <p class="spotlight-desc" id="sw-desc">A text-only minimalist Android launcher with a circular battery ring, mindful launch delays, Slide to block, notification filtering, monochrome mode, and local DNS website blocking.</p>
           <div class="spotlight-stats">
             <div class="spotlight-stat">
-              <div class="spotlight-stat-k">Version</div>
-              <div class="spotlight-stat-v" data-release-version>v1.0.0</div>
+              <div class="spotlight-stat-k" id="sw-stat-1-k">Version</div>
+              <div class="spotlight-stat-v" id="sw-stat-1-v">v1.0.0</div>
             </div>
             <div class="spotlight-stat">
-              <div class="spotlight-stat-k">Platform</div>
-              <div class="spotlight-stat-v">Android 8+</div>
+              <div class="spotlight-stat-k" id="sw-stat-2-k">License</div>
+              <div class="spotlight-stat-v" id="sw-stat-2-v">MIT</div>
             </div>
             <div class="spotlight-stat">
-              <div class="spotlight-stat-k">Size</div>
-              <div class="spotlight-stat-v" data-release-size>8.9 MB</div>
+              <div class="spotlight-stat-k" id="sw-stat-3-k">Stars</div>
+              <div class="spotlight-stat-v" id="sw-stat-3-v">1</div>
             </div>
           </div>
           <div class="spotlight-actions">
-            <a href="/stillness/" class="btn btn-primary">Explore Stillness</a>
-            <a href="/stillness/download/" class="btn btn-ghost">Download</a>
+            <a href="/stillness/" class="btn btn-primary" id="sw-primary">Explore Stillness</a>
+            <a href="/stillness/download/" class="btn btn-ghost" id="sw-secondary">Download</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- FILTERABLE APP CATALOG (driven by data/apps.json) -->
+    <!-- FEATURED FLAGSHIP APPS -->
+    <section class="section" id="featured" aria-labelledby="featured-heading">
+      <div class="catalog-head reveal">
+        <h2 class="section-heading" id="featured-heading">
+          <span>Dedicated pages</span>
+          Flagship releases
+        </h2>
+      </div>
+
+      <div class="featured-grid">
+        <article class="featured-card reveal">
+          <div>
+            <h3 class="featured-title">Stillness</h3>
+            <p class="featured-stats" style="margin: 6px 0 0; color: var(--accent);">Android · MIT · <span data-release-version>v1.0.0</span></p>
+            <p class="featured-desc">Minimalist text-only launcher with a circular battery clock, mindful launch delays, haptic Slide to block, quiet notification inbox, grayscale, and local DNS blocking.</p>
+          </div>
+          <div>
+            <p class="featured-stats" style="margin: 0 0 14px;">Kotlin · Jetpack Compose · 8.9 MB · Android 8+</p>
+            <div class="featured-actions">
+              <a href="/stillness/" class="btn btn-primary">Explore</a>
+              <a href="/stillness/download/" class="btn btn-ghost">Download</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="featured-card is-star reveal">
+          <div>
+            <h3 class="featured-title">Attendance Tracker</h3>
+            <p class="featured-stats" style="margin: 6px 0 0; color: var(--accent);">Android · Personal Use · v1.3.2</p>
+            <p class="featured-desc">Offline attendance tracking with exact end-of-class alerts, a live Glance widget, photo or PDF timetable scanning, and exact integer skip/recovery math.</p>
+          </div>
+          <div>
+            <p class="featured-stats" style="margin: 0 0 14px;">Kotlin · Material 3 · Room · 2.6 MB</p>
+            <div class="featured-actions">
+              <a href="/attendance-tracker/" class="btn btn-primary">Explore</a>
+              <a href="/attendance-tracker/download/" class="btn btn-ghost">Download</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="featured-card reveal">
+          <div>
+            <h3 class="featured-title">ArchiveTune Desktop</h3>
+            <p class="featured-stats" style="margin: 6px 0 0; color: var(--accent);">Desktop · MIT · v1.2.0</p>
+            <p class="featured-desc">Music player for Windows and Linux with YouTube Music streaming, Spotify playlist sync, local files, synced lyrics, 5-band EQ, and LAN Together Mode.</p>
+          </div>
+          <div>
+            <p class="featured-stats" style="margin: 0 0 14px;">TypeScript · Electron · 1,162 downloads · 12 stars</p>
+            <div class="featured-actions">
+              <a href="/archivetune/" class="btn btn-primary">Explore</a>
+              <a href="/archivetune/#downloads" class="btn btn-ghost">Download</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BUILDER PROFILE -->
+    <section class="section" id="about" aria-labelledby="profile-heading">
+      <div class="profile-band">
+        <div class="profile-photo reveal">
+          <img src="assets/avatar.jpg" alt="Portrait of Hariom Joshi beside stone steps and water" width="460" height="460" loading="lazy" />
+        </div>
+        <div class="profile-copy reveal">
+          <div>
+            <h2 class="profile-title" id="profile-heading">Independent builder from Bikaner</h2>
+            <p class="profile-bio">I build native Android apps, cross-platform desktop software, and browser tools that solve real daily friction without accounts, ad SDKs, or cloud lock-in. Most projects live fully on-device, stay fast on modest hardware, and ship directly through GitHub Releases.</p>
+          </div>
+          <div class="profile-metrics">
+            <div class="profile-metric">
+              <div class="profile-metric-v">8</div>
+              <div class="profile-metric-k">Original public projects</div>
+            </div>
+            <div class="profile-metric">
+              <div class="profile-metric-v">1,162+</div>
+              <div class="profile-metric-k">ArchiveTune v1.2.0 downloads</div>
+            </div>
+            <div class="profile-metric">
+              <div class="profile-metric-v">Kotlin · TS</div>
+              <div class="profile-metric-k">Plus JS, Python &amp; Nextflow</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTERABLE PROJECT CATALOG (Flagship + Active; excludes lowest-priority experiments) -->
     <section class="section" id="catalog" aria-labelledby="catalog-heading">
       <div class="catalog-head reveal">
         <h2 class="section-heading" id="catalog-heading">
-          <span>Personal app hub</span>
-          All releases
+          <span>Active directory</span>
+          Apps, extensions &amp; tools
         </h2>
-        <a href="https://github.com/hari45wavin" class="btn btn-dark" target="_blank" rel="noopener">GitHub profile</a>
+        <a href="https://github.com/hari45wavin?tab=repositories" class="btn btn-dark" target="_blank" rel="noopener">All 20 repos</a>
       </div>
 
       <div class="catalog-layout reveal">
-        <div class="platform-tabs reveal" role="tablist" aria-label="Filter apps by platform">
+        <div class="platform-tabs" role="tablist" aria-label="Filter projects by platform">
           <button type="button" class="platform-tab is-active" data-platform="All" role="tab" aria-selected="true">All</button>
           <button type="button" class="platform-tab" data-platform="Android" role="tab" aria-selected="false">Android</button>
           <button type="button" class="platform-tab" data-platform="Desktop" role="tab" aria-selected="false">Desktop</button>
           <button type="button" class="platform-tab" data-platform="Extensions" role="tab" aria-selected="false">Extensions</button>
+          <button type="button" class="platform-tab" data-platform="CLI" role="tab" aria-selected="false">CLI</button>
         </div>
 
-        <div class="app-bands reveal" id="app-catalog-list" aria-live="polite">
-          <!-- Rendered dynamically from data/apps.json -->
+        <div class="app-bands" id="app-catalog-list" aria-live="polite">
+          <!-- Dynamically populated from data/apps.json -->
           <article class="app-band">
-            <div class="app-band-meta">Android · 1.0.0</div>
+            <div class="app-band-meta">Android · v1.0.0</div>
             <div>
               <h3 class="app-band-title">Stillness</h3>
-              <p class="app-band-desc">A text-only minimalist Android launcher with mindful launch delays, Slide to block, notification filtering, monochrome mode, and local DNS website blocking.</p>
+              <p class="app-band-desc">Minimalist text-only Android launcher with mindful launch delays, Slide to block, notification filtering, monochrome mode, and local DNS website blocking.</p>
             </div>
             <div class="app-band-actions">
               <a href="/stillness/" class="btn btn-ghost">Explore</a>
@@ -117,27 +212,67 @@
         </div>
       </div>
     </section>
+
+    <!-- LOW-PRIORITY EXPERIMENTS (explicitly included at bottom with quiet visual weight) -->
+    <section class="section" id="experiments" aria-labelledby="exp-heading" style="padding-top: clamp(56px, 7vw, 96px);">
+      <div class="experiments-wrap reveal">
+        <div class="experiments-head">
+          <h2 class="experiments-title" id="exp-heading">Desktop experiments</h2>
+          <p class="experiments-sub">Small Omarchy Linux and Hyprland side projects kept here for reference.</p>
+        </div>
+        <div class="experiments-list" id="experiments-list">
+          <article class="exp-row">
+            <div>
+              <h3 class="exp-name">Omarchy Onscreen AI · Python</h3>
+              <p class="exp-desc">Onscreen AI error assistant for Omarchy and Hyprland as a Quickshell plugin or standalone GTK4 layer-shell app.</p>
+            </div>
+            <a href="https://github.com/hari45wavin/omarchy-onscreen-ai" class="text-link" target="_blank" rel="noopener">View repo →</a>
+          </article>
+          <article class="exp-row">
+            <div>
+              <h3 class="exp-name">Omarchy Mac Dock · QML</h3>
+              <p class="exp-desc">Minimal floating dock built for Omarchy Linux and Hyprland on Wayland.</p>
+            </div>
+            <a href="https://github.com/hari45wavin/omarchy-mac-dock" class="text-link" target="_blank" rel="noopener">View repo →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLABORATION & LICENSING -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-band reveal">
+        <div>
+          <h2 id="contact-heading">Build together or license</h2>
+          <p>Reach out on GitHub for bug reports, collaborations, or commercial licensing for source-available projects like Attendance Tracker.</p>
+        </div>
+        <div class="hero-cta-row">
+          <a href="https://github.com/hari45wavin" class="btn btn-primary" target="_blank" rel="noopener">Open GitHub profile</a>
+          <a href="https://github.com/hari45wavin/attendance-tracker/blob/main/LICENSE" class="text-link" target="_blank" rel="noopener">License terms <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- TILE FOOTER -->
   <footer class="tile-footer" aria-label="Footer">
     <div class="f-tile f-statement reveal">
-      <p class="f-big" style="margin:0;">Quiet, local-first software without noise.</p>
+      <p class="f-big" style="margin:0;">Quiet, local-first software built for real daily use.</p>
       <p class="f-small" style="margin:0;">Per-repo licenses · Photos: Hugo Kerr, Patrick Hendry, Jill Heyer, Jay Mantri (Unsplash / Picsum).</p>
     </div>
 
     <div class="f-tile f-nav reveal">
       <div class="f-small">Pages</div>
       <ul>
-        <li><a href="/">App Hub</a></li>
+        <li><a href="/">Profile &amp; Hub</a></li>
         <li><a href="/stillness/">Stillness</a></li>
         <li><a href="/attendance-tracker/">Attendance Tracker</a></li>
-        <li><a href="#catalog">All apps</a></li>
+        <li><a href="/archivetune/">ArchiveTune Desktop</a></li>
       </ul>
     </div>
 
     <div class="f-tile f-meta reveal">
-      <div class="f-small">Local time</div>
+      <div class="f-small">Bikaner, IN · Local time</div>
       <div>
         <div class="f-big" data-live-clock>09:42</div>
         <div class="f-small" data-live-date>Sat, Dec 26</div>

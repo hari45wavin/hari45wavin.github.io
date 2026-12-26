@@ -1492,3 +1492,324 @@ pre {
   .f-meta { grid-column: span 1; order: 5; }
   .f-statement { grid-column: span 1; order: 6; }
 }
+
+/* =========================================================================
+   Upgraded Root Profile Hub + Flagship Switcher + Experiments Tier
+   ========================================================================= */
+
+.switcher-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.switcher-tab {
+  border: 0;
+  border-radius: var(--radius);
+  padding: 9px 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--step-small);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.switcher-tab:hover {
+  color: var(--ink);
+}
+
+.switcher-tab.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Featured 3-app showcase */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.featured-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: clamp(24px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 300px;
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.featured-card:hover {
+  transform: translateY(-2px);
+}
+
+.featured-card.is-star {
+  background: var(--surface-2);
+}
+
+.featured-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.featured-meta {
+  font-size: var(--step-small);
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.featured-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 1.15rem + 0.9vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.featured-desc {
+  margin: 10px 0 0;
+  font-size: var(--step-body);
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 44ch;
+}
+
+.featured-stats {
+  font-size: var(--step-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Builder Profile Band */
+.profile-band {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: stretch;
+}
+
+.profile-photo {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 340px;
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: grayscale(1) contrast(1.06);
+  transition: filter 400ms var(--ease), transform 600ms var(--ease);
+}
+
+.profile-photo:hover img {
+  filter: grayscale(0.25) contrast(1.04);
+  transform: scale(1.02);
+}
+
+.profile-copy {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: clamp(28px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.profile-title {
+  margin: 0;
+  font-size: var(--step-head);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.profile-bio {
+  margin: 14px 0 0;
+  font-size: var(--step-body);
+  color: var(--muted);
+  line-height: 1.58;
+  max-width: 56ch;
+}
+
+.profile-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.profile-metric {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.profile-metric-v {
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-metric-k {
+  margin-top: 4px;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+/* Low-priority Experiments Band */
+.experiments-wrap {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.experiments-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.experiments-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--muted);
+}
+
+.experiments-sub {
+  margin: 0;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+.experiments-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.exp-row {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.exp-name {
+  margin: 0;
+  font-size: var(--step-body);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.exp-desc {
+  margin: 4px 0 0;
+  font-size: var(--step-small);
+  color: var(--muted);
+  opacity: 0.85;
+  max-width: 46ch;
+}
+
+/* Collaboration & Contact Band */
+.contact-band {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: clamp(28px, 4vw, 52px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.contact-band h2 {
+  margin: 0;
+  font-size: var(--step-head);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.contact-band p {
+  margin: 12px 0 0;
+  font-size: var(--step-body);
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+/* ArchiveTune Linux setup code grid */
+.hub-code-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.hub-pre {
+  margin: 8px 0 0;
+  font-size: var(--step-small);
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+@media (max-width: 1024px) {
+  .featured-grid,
+  .profile-band,
+  .experiments-list,
+  .hub-code-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-photo {
+    min-height: 280px;
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 680px) {
+  .profile-metrics {
+    grid-template-columns: 1fr;
+  }
+  .exp-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .switcher-tabs {
+    grid-template-columns: 0.9fr 1fr 1.1fr;
+    gap: 5px;
+  }
+  .switcher-tab {
+    font-size: 0.75rem;
+    padding: 8px 4px;
+    text-overflow: clip;
+  }
+}
+

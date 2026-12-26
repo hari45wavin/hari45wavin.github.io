@@ -4,7 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Stillness — Minimalist Android Launcher</title>
-  <meta name="description" content="Download Stillness APK: a distraction-free, 100% local Android launcher with mindful launch delays, Slide to block, notification filtering, monochrome mode, and local DNS website blocking." />
+  <meta name="description" content="Stillness keeps your phone quiet. Text-only Android launcher with circular battery ring, mindful launch delays, Slide to block, notification filtering, grayscale mode, and local DNS website blocking." />
+  <meta property="og:title" content="Stillness — Minimalist Android Launcher" />
+  <meta property="og:description" content="Try Stillness interactively: mindful launch delay, 1–15m commitment picker, Slide to block, notification filter, and OLED / Warm Paper themes." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" />
@@ -12,7 +15,7 @@
 </head>
 <body>
   <header class="site-header">
-    <a href="/" class="wordmark">
+    <a href="/stillness/" class="wordmark" aria-label="Stillness home">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
         <circle cx="12" cy="12" r="2.8" fill="currentColor" />
@@ -21,146 +24,391 @@
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/">All apps</a>
-      <a href="#details">Release info</a>
-      <a href="#permissions">Permissions</a>
-      <a href="#install">Install</a>
+      <a href="#showcase">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Warm Paper</button>
-      <a href="https://github.com/hari45wavin/stillness-launcher/releases/latest/download/stillness-v1.0.0.apk" class="btn btn-primary" data-download-stillness>Download APK</a>
+      <a href="/stillness/download/" class="btn btn-primary">Download</a>
     </div>
   </header>
 
   <main>
-    <section class="hero" aria-label="Stillness download">
+    <!-- HERO -->
+    <section class="hero" aria-label="Stillness overview">
       <div class="hero-copy reveal">
-        <h1 class="hero-title">Less screen time, zero noise</h1>
-        <p class="hero-sub">Stillness replaces your colorful app grid with a calm text home screen, circular battery ring, mindful launch delays, Slide to block, and local website filtering.</p>
+        <h1 class="hero-title">Stillness keeps your phone quiet</h1>
+        <p class="hero-sub">A text-only Android launcher with a circular battery ring, mindful launch delays, Slide to block, and local DNS website filtering. Zero ads, zero subscriptions, and everything stays on your device.</p>
         <div class="hero-cta-row">
-          <a href="https://github.com/hari45wavin/stillness-launcher/releases/latest/download/stillness-v1.0.0.apk" class="btn btn-primary" data-download-stillness>Download Stillness APK</a>
+          <a href="/stillness/download/" class="btn btn-primary">Download Stillness</a>
           <a href="https://github.com/hari45wavin/stillness-launcher" class="text-link" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">→</span></a>
         </div>
         <p class="hero-meta">
-          <span data-release-version>v1.0.0</span> · <span data-release-size>8.9 MB</span> · <span data-release-downloads>Direct APK</span>
+          <span data-release-version>v1.0.0</span> · <span data-release-size>8.9 MB</span> · Android 8.0+ · MIT open source
         </p>
       </div>
 
       <div class="hero-stage reveal">
         <div class="hero-atmosphere" aria-hidden="true">
-          <img src="../assets/fog-trees.jpg" alt="Minimal monochrome treeline in fog" class="is-active" width="1400" height="900" />
-          <img src="../assets/pine-mist.jpg" alt="Misty pine forest horizon" width="1400" height="900" loading="lazy" />
+          <img src="../assets/calm-sea.jpg" alt="Calm monochrome sea horizon with a small sailboat" class="is-active" width="1400" height="900" />
+          <img src="../assets/fog-trees.jpg" alt="Minimal treeline fading into morning fog" width="1400" height="900" loading="lazy" />
+          <img src="../assets/still-coast.jpg" alt="Gulls resting beside a still pale sea" width="1400" height="900" loading="lazy" />
         </div>
-        <div class="block-card" data-ui data-block-demo style="width:min(360px,100%);">
-          <div data-block-title style="font-weight:600;font-size:1.05rem;">Block Social for 4h</div>
-          <div class="dot-track" aria-label="Select block duration">
-            <span>15m</span>
-            <button type="button" class="dot-stop" aria-label="15 minutes"><span></span></button>
-            <button type="button" class="dot-stop" aria-label="1 hour"><span></span></button>
-            <button type="button" class="dot-stop is-active" aria-label="4 hours"><span></span></button>
-            <button type="button" class="dot-stop" aria-label="8 hours"><span></span></button>
-            <button type="button" class="dot-stop" aria-label="24 hours"><span></span></button>
-            <button type="button" class="dot-stop" aria-label="3 days"><span></span></button>
-            <button type="button" class="dot-stop" aria-label="7 days"><span></span></button>
-            <button type="button" class="dot-stop" aria-label="14 days"><span></span></button>
-            <button type="button" class="dot-stop" aria-label="30 days"><span></span></button>
-            <span>30d</span>
+
+        <!-- Live Interactive Stillness Phone Fragment -->
+        <div class="phone-fragment" id="live-phone" data-ui aria-label="Interactive Stillness launcher preview">
+          <div class="phone-top">
+            <button type="button" class="icon-btn" aria-label="Focus mode indicator">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" aria-label="Settings icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="5.5" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.7" />
+                <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
           </div>
-          <div class="slide-track">
-            <button type="button" class="slide-thumb" aria-label="Slide or press Enter to block">→</button>
-            <span class="slide-label">Slide to block</span>
+
+          <div data-phone-view="home">
+            <div class="clock-ring-wrap">
+              <svg class="clock-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="2" />
+                <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="339.29" stroke-dashoffset="78" stroke-linecap="round" />
+              </svg>
+              <div class="clock-ring-center">
+                <div class="clock-time" data-live-clock>09:42</div>
+                <div class="clock-meta" data-live-date>Sat, Dec 26</div>
+                <div class="clock-meta" data-phone-status>77% · 2h 14m</div>
+              </div>
+            </div>
+
+            <div class="phone-fav-list" aria-label="Sample favorites — click any app to trigger mindful delay">
+              <button type="button" class="phone-app-btn" data-demo-app="Messages">
+                <span>Messages</span>
+                <span class="phone-tag">Tap</span>
+              </button>
+              <button type="button" class="phone-app-btn" data-demo-app="Social">
+                <span>Social</span>
+                <span class="phone-tag">Delay</span>
+              </button>
+              <button type="button" class="phone-app-btn" data-demo-app="Video">
+                <span>Video</span>
+                <span class="phone-tag">Delay</span>
+              </button>
+              <button type="button" class="phone-app-btn" data-demo-app="Notes">
+                <span>Notes</span>
+                <span class="phone-tag">Tap</span>
+              </button>
+            </div>
+
+            <div class="phone-controls" aria-label="Preview font switcher">
+              <button type="button" class="mini-pill is-on" data-font-btn="sans">Sans</button>
+              <button type="button" class="mini-pill" data-font-btn="serif">Serif</button>
+            </div>
+          </div>
+
+          <div class="delay-overlay" data-phone-view="delay" hidden>
+            <div class="delay-ring">
+              <svg viewBox="0 0 100 100" width="96" height="96" style="transform: rotate(-90deg);" aria-hidden="true">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="3" />
+                <circle data-delay-arc cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="263.89" stroke-dashoffset="263.89" stroke-linecap="round" style="transition: stroke-dashoffset 800ms linear;" />
+              </svg>
+              <span class="delay-num" data-delay-count style="position:absolute;">3</span>
+            </div>
+            <div>Pause before <strong data-delay-app>Social</strong></div>
+            <div class="clock-meta">Do you really need to open this?</div>
+            <button type="button" class="mini-pill" data-cancel-delay>Leave app</button>
+          </div>
+
+          <div class="delay-overlay" data-phone-view="commit" hidden>
+            <div>Are you sure you want to open <strong data-delay-app>Social</strong>?</div>
+            <div class="clock-meta">Choose how long you will spend</div>
+            <div class="commit-grid">
+              <button type="button" class="commit-btn" data-commit-min="1"><span>1 min</span></button>
+              <button type="button" class="commit-btn" data-commit-min="5"><span>5 min</span></button>
+              <button type="button" class="commit-btn" data-commit-min="10"><span>10 min</span></button>
+              <button type="button" class="commit-btn" data-commit-min="15"><span>15 min</span></button>
+            </div>
+            <button type="button" class="mini-pill" data-cancel-delay>Close</button>
+          </div>
+
+          <div class="phone-bottom">
+            <span>Phone</span>
+            <span>Apps</span>
+            <span>Camera</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="details" aria-labelledby="details-heading">
-      <h2 class="section-heading reveal" id="details-heading">Release verification</h2>
-      <div class="detail-specs reveal">
-        <div class="spec-tile">
-          <div class="spec-k">Version</div>
-          <div class="spec-v" data-release-version>v1.0.0</div>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">Compatibility</div>
-          <div class="spec-v">Android 8.0+ (API 26)</div>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">File size</div>
-          <div class="spec-v" data-release-size>8.9 MB</div>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">License</div>
-          <div class="spec-v">MIT Open Source</div>
-        </div>
+    <!-- SHOWCASE — Interactive friction controls -->
+    <section class="showcase-band" id="showcase" aria-labelledby="showcase-heading">
+      <div class="showcase-head reveal">
+        <h2 class="section-heading" id="showcase-heading">Try the friction controls</h2>
+        <p>Drag the blocker slider, test the notification filter, and inspect the calm monochrome aesthetic before installing.</p>
       </div>
-      <div class="cmd-box reveal" style="margin-top:12px;">
-        <code>SHA-256: af6485052d8e8689c326794972722e602a0749c6155bdd10356ea480d623b452</code>
-        <button type="button" class="btn btn-ghost" data-copy-text="af6485052d8e8689c326794972722e602a0749c6155bdd10356ea480d623b452">Copy hash</button>
+
+      <div class="carousel" tabindex="0" aria-label="Interactive Stillness controls">
+        <article class="showcase-slide is-lit reveal">
+          <div class="block-card" data-ui data-block-demo>
+            <div data-block-title style="font-weight:600;font-size:1.05rem;">Block Social for 4h</div>
+            <div class="dot-track" aria-label="Select block duration">
+              <span>15m</span>
+              <button type="button" class="dot-stop" aria-label="15 minutes"><span></span></button>
+              <button type="button" class="dot-stop" aria-label="1 hour"><span></span></button>
+              <button type="button" class="dot-stop is-active" aria-label="4 hours"><span></span></button>
+              <button type="button" class="dot-stop" aria-label="8 hours"><span></span></button>
+              <button type="button" class="dot-stop" aria-label="24 hours"><span></span></button>
+              <button type="button" class="dot-stop" aria-label="3 days"><span></span></button>
+              <button type="button" class="dot-stop" aria-label="7 days"><span></span></button>
+              <button type="button" class="dot-stop" aria-label="14 days"><span></span></button>
+              <button type="button" class="dot-stop" aria-label="30 days"><span></span></button>
+              <span>30d</span>
+            </div>
+            <div class="slide-track">
+              <button type="button" class="slide-thumb" aria-label="Slide or press Enter to block">→</button>
+              <span class="slide-label">Slide to block</span>
+            </div>
+          </div>
+          <div class="showcase-caption">
+            <h3>Slide to block</h3>
+            <p>Pick any duration from 15 minutes to a 30-day detox. Drag the thumb right to lock distracting apps intentionally.</p>
+          </div>
+        </article>
+
+        <article class="showcase-slide reveal">
+          <div class="mini-ui" data-ui style="background:#0f0f12;color:#f4f4f2;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Notification Filter</strong>
+              <button type="button" id="demo-notif-toggle" class="mini-pill is-on" aria-pressed="true">Filter on</button>
+            </div>
+            <div class="mini-row" style="background:#19191f;color:#f4f4f2;" data-notif-noisy>
+              <span>Social: new reel</span>
+              <span class="ok-val" data-notif-badge>In Inbox</span>
+            </div>
+            <div class="mini-row" style="background:#19191f;color:#f4f4f2;" data-notif-noisy>
+              <span>Shopping: flash sale</span>
+              <span class="ok-val" data-notif-badge>In Inbox</span>
+            </div>
+            <div class="mini-row" style="background:#19191f;color:#f4f4f2;">
+              <span>Bank: OTP code 4819</span>
+              <span class="ok-val">Allowed</span>
+            </div>
+          </div>
+          <div class="showcase-caption">
+            <h3>Quiet notification inbox</h3>
+            <p>Silences noisy apps into a calm local drawer while letting urgent alerts like OTP codes and calls through.</p>
+          </div>
+        </article>
+
+        <article class="showcase-slide reveal">
+          <div class="photo-card">
+            <img src="../assets/pine-mist.jpg" alt="Pine forest fading softly into grey mist" width="1400" height="900" loading="lazy" />
+          </div>
+          <div class="showcase-caption">
+            <h3>Designed for calm</h3>
+            <p>Five themes including OLED Black and Warm Paper, with monochrome mode to remove bright color dopamine triggers.</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section" id="permissions" aria-labelledby="perm-heading">
-      <h2 class="section-heading reveal" id="perm-heading">Why each permission exists</h2>
-      <div class="app-bands reveal" style="margin-top:32px;">
-        <article class="app-band">
-          <div class="app-band-meta">Required</div>
-          <div>
-            <h3 class="app-band-title">Default Home &amp; App list</h3>
-            <p class="app-band-desc">Lets Stillness act as your home screen and display personal and work profile apps in the drawer.</p>
+    <!-- FEATURES — Staggered fragment cells -->
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <h2 class="section-heading reveal" id="features-heading">Built for quiet focus</h2>
+      <div class="features-grid">
+        <article class="feature-cell reveal">
+          <div class="feature-text">
+            <h3>App drawer &amp; work profile</h3>
+            <p>Instant fuzzy search, A–Z fast scroller, auto-open keyboard, app renaming, custom folders, and full Android work profile support.</p>
           </div>
-          <div class="app-band-meta">HOME / Packages</div>
+          <div class="mini-ui" data-ui>
+            <div class="mini-row"><span>Calendar</span><span class="muted-val">Home</span></div>
+            <div class="mini-row"><span>Slack</span><span class="muted-val">Work</span></div>
+            <div class="mini-row"><span>Notes</span><span class="muted-val">Folder</span></div>
+          </div>
         </article>
-        <article class="app-band">
-          <div class="app-band-meta">Optional</div>
-          <div>
-            <h3 class="app-band-title">Focus Guard (Accessibility)</h3>
-            <p class="app-band-desc">Enforces launch delays, app blocking, session reminders, browser URL checks, per-app grayscale, and double-tap lock.</p>
+
+        <article class="feature-cell is-flipped reveal">
+          <div class="feature-text">
+            <h3>Exact screen time</h3>
+            <p>Tracks real foreground sessions since midnight with UsageEvents instead of overlapping daily buckets that overcount usage.</p>
           </div>
-          <div class="app-band-meta">On-device</div>
+          <div class="mini-ui" data-ui>
+            <div>
+              <div style="display:flex;justify-content:space-between;"><span>Video</span><span class="muted-val">42m</span></div>
+              <div class="bar-meter"><span style="width:74%;"></span></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;"><span>Messages</span><span class="muted-val">26m</span></div>
+              <div class="bar-meter"><span style="width:46%;"></span></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;"><span>Browser</span><span class="muted-val">18m</span></div>
+              <div class="bar-meter"><span style="width:32%;"></span></div>
+            </div>
+          </div>
         </article>
-        <article class="app-band">
-          <div class="app-band-meta">Optional</div>
-          <div>
-            <h3 class="app-band-title">Notification Filter</h3>
-            <p class="app-band-desc">Moves noisy notifications into Stillness's quiet local inbox while letting OTP, code, call, and emergency alerts pass through.</p>
+
+        <article class="feature-cell reveal">
+          <div class="feature-text">
+            <h3>Mindful reminders</h3>
+            <p>Commit to 1, 5, 10, or 15 minutes before opening distracting apps. When time runs out, exit cleanly or extend intentionally.</p>
           </div>
-          <div class="app-band-meta">Local inbox</div>
+          <div class="mini-ui" data-ui>
+            <div class="mini-row"><span>Chosen time ended</span><span class="ok-val">Prompt</span></div>
+            <div class="mini-row"><span>Take me out</span><span class="muted-val">Home</span></div>
+            <div class="mini-row"><span>Extend</span><span class="muted-val">1m · 5m · 15m</span></div>
+          </div>
         </article>
-        <article class="app-band">
-          <div class="app-band-meta">Optional</div>
-          <div>
-            <h3 class="app-band-title">Website Blocker (Local VPN)</h3>
-            <p class="app-band-desc">Creates an on-device DNS sinkhole that blocks configured domains locally. No remote servers or traffic logging.</p>
+
+        <article class="feature-cell is-flipped reveal">
+          <div class="feature-text">
+            <h3>Local website blocker</h3>
+            <p>On-device DNS sinkhole VpnService returns NXDOMAIN for blocked domains locally, with no remote proxy servers or traffic logs.</p>
           </div>
-          <div class="app-band-meta">Zero proxy</div>
+          <div class="mini-ui" data-ui>
+            <div class="mini-row"><span>reddit.com</span><span class="muted-val">Blocked</span></div>
+            <div class="mini-row"><span>instagram.com</span><span class="muted-val">Blocked</span></div>
+            <div class="mini-row"><span>DNS filter</span><span class="ok-val">On-device</span></div>
+          </div>
+        </article>
+
+        <article class="feature-cell reveal">
+          <div class="feature-text">
+            <h3>Schedules &amp; Pomodoro</h3>
+            <p>Run 25 to 90 minute focus timers or overnight Deep Work and Wind Down schedules that block both apps and websites.</p>
+          </div>
+          <div class="mini-ui" data-ui>
+            <div class="mini-row"><span>Deep Work</span><span class="muted-val">09:00 – 12:30</span></div>
+            <div class="mini-row"><span>Wind Down</span><span class="muted-val">22:30 – 07:00</span></div>
+            <div class="mini-row"><span>Pomodoro</span><span class="ok-val">25m focus</span></div>
+          </div>
+        </article>
+
+        <article class="feature-cell is-flipped reveal">
+          <div class="feature-text">
+            <h3>Widgets &amp; monochrome</h3>
+            <p>Embed real Android widgets when needed, back up every rule to local JSON, and switch individual apps into grayscale automatically.</p>
+          </div>
+          <div class="feature-photo">
+            <img src="../assets/fog-trees.jpg" alt="Soft fog drifting across minimalist monochrome trees" width="1400" height="900" loading="lazy" />
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="install" aria-labelledby="install-heading">
-      <h2 class="section-heading reveal" id="install-heading">Setup checklist</h2>
-      <div class="mini-ui reveal" style="margin-top:32px;padding:24px;gap:14px;">
-        <div class="mini-row"><span>Download and tap stillness-v1.0.0.apk</span><span class="ok-val">Install</span></div>
-        <div class="mini-row"><span>Android 13+: App Info → ⋮ → Allow restricted settings</span><span class="muted-val">Once</span></div>
-        <div class="mini-row"><span>Open Stillness Settings → Permissions Hub</span><span class="muted-val">Toggle on</span></div>
-        <div class="cmd-box">
-          <code>adb shell pm grant com.personal.minimalistlauncher android.permission.WRITE_SECURE_SETTINGS</code>
-          <button type="button" class="btn btn-ghost" data-copy-text="adb shell pm grant com.personal.minimalistlauncher android.permission.WRITE_SECURE_SETTINGS">Copy</button>
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="faq-grid">
+        <div class="faq-list">
+          <h2 class="f-small" id="faq-heading" style="margin:0 0 8px;font-weight:600;">Common questions</h2>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q is-active" aria-expanded="true" data-answer="No. Stillness is free, MIT open source, and contains zero ads, subscriptions, or analytics trackers.">
+              <span class="faq-dot" aria-hidden="true"></span>
+              <span>Is Stillness really free?</span>
+            </button>
+            <p class="faq-inline-answer is-open">No. Stillness is free, MIT open source, and contains zero ads, subscriptions, or analytics trackers.</p>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" data-answer="Android blocks sideloaded apps from enabling Accessibility and Notification Listener services until you confirm once. Open App Info for Stillness, tap the three-dot menu, and select Allow restricted settings.">
+              <span class="faq-dot" aria-hidden="true"></span>
+              <span>Why are Accessibility toggles greyed out?</span>
+            </button>
+            <p class="faq-inline-answer">Android blocks sideloaded apps from enabling Accessibility and Notification Listener services until you confirm once. Open App Info for Stillness, tap the three-dot menu, and select Allow restricted settings.</p>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" data-answer="No. The website blocker uses a local on-device DNS sinkhole that returns NXDOMAIN for blocked domains directly on your phone. Non-blocked DNS queries go straight to upstream DNS without passing through any developer server.">
+              <span class="faq-dot" aria-hidden="true"></span>
+              <span>Does the website blocker send my traffic anywhere?</span>
+            </button>
+            <p class="faq-inline-answer">No. The website blocker uses a local on-device DNS sinkhole that returns NXDOMAIN for blocked domains directly on your phone. Non-blocked DNS queries go straight to upstream DNS without passing through any developer server.</p>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" data-answer="Yes. Visit the Download page for the checksum, release notes, permissions breakdown, Android 13+ setup steps, and the one-line ADB command for monochrome mode.">
+              <span class="faq-dot" aria-hidden="true"></span>
+              <span>Where are the APK checksum and setup steps?</span>
+            </button>
+            <p class="faq-inline-answer">Yes. Visit the Download page for the checksum, release notes, permissions breakdown, Android 13+ setup steps, and the one-line ADB command for monochrome mode.</p>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" data-answer="You can install Obtainium and paste the GitHub repository URL to receive automatic updates straight from GitHub Releases whenever a new APK ships.">
+              <span class="faq-dot" aria-hidden="true"></span>
+              <span>How do I get future updates?</span>
+            </button>
+            <p class="faq-inline-answer">You can install Obtainium and paste the GitHub repository URL to receive automatic updates straight from GitHub Releases whenever a new APK ships.</p>
+          </div>
+        </div>
+
+        <aside class="faq-pane" aria-live="polite">
+          <p class="faq-answer-text" id="faq-pane-text">No. Stillness is free, MIT open source, and contains zero ads, subscriptions, or analytics trackers.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <div>
+        <h2 class="cta-title reveal" id="cta-heading">Reclaim your home screen</h2>
+        <p class="cta-statement reveal">Open the download page for the direct APK, SHA-256 checksum, permissions breakdown, and Android 13+ setup instructions.</p>
+        <div class="cta-actions reveal">
+          <a href="/stillness/download/" class="btn btn-primary">Go to download page</a>
+          <a href="/" class="btn btn-ghost">Back to app hub</a>
         </div>
       </div>
-      <div class="mini-ui reveal" style="margin-top:16px;padding:24px;">
-        <strong>Release notes</strong>
-        <p class="f-small" id="live-release-notes" style="margin:0;">First public release of Stillness: circular battery-arc clock ring, corner icons, unified fonts, A–Z drawer with Work Profile, mindful launch delay with 1/5/10/15m commitment picker, Slide to block (15m to 30d), notification filter inbox, grayscale mode, local DNS website blocker, widgets, and JSON backup.</p>
+      <div class="cta-media reveal">
+        <img src="../assets/still-coast.jpg" alt="Calm monochrome sea horizon with gulls perched on concrete" width="1400" height="900" loading="lazy" />
       </div>
     </section>
   </main>
 
+  <!-- TILE FOOTER -->
   <footer class="tile-footer" aria-label="Footer">
+    <div class="f-tile f-statement">
+      <p class="f-big" style="margin:0;">Quiet, local-first Android launcher.</p>
+      <p class="f-small" style="margin:0;">MIT License · Photos: Hugo Kerr, Patrick Hendry, Jill Heyer, Jay Mantri (Unsplash / Picsum).</p>
+    </div>
+
+    <div class="f-tile f-nav">
+      <div class="f-small">Pages</div>
+      <ul>
+        <li><a href="/">App Hub</a></li>
+        <li><a href="/stillness/">Stillness</a></li>
+        <li><a href="/stillness/download/">Download &amp; setup</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="f-tile f-meta">
+      <div class="f-small">Local time</div>
+      <div>
+        <div class="f-big" data-live-clock>09:42</div>
+        <div class="f-small" data-live-date>Sat, Dec 26</div>
+      </div>
+    </div>
+
+    <div class="f-tile f-email">
+      <div class="f-small">Source code</div>
+      <a href="https://github.com/hari45wavin/stillness-launcher" class="f-big" target="_blank" rel="noopener">stillness-launcher</a>
+    </div>
+
     <div class="f-tile f-wordmark">
       <span>Stillness</span>
     </div>
-    <a href="https://github.com/hari45wavin/stillness-launcher/releases/latest/download/stillness-v1.0.0.apk" class="f-tile f-accent" data-download-stillness>
-      <span class="f-accent-title">Download v1.0.0 APK</span>
+
+    <a href="/stillness/download/" class="f-tile f-accent">
+      <span class="f-accent-title">Download &amp; setup</span>
       <svg class="f-accent-arrow" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
         <path d="M8 30L30 8M30 8H12M30 8V26" stroke="currentColor" stroke-width="3.5" stroke-linecap="square" />
       </svg>

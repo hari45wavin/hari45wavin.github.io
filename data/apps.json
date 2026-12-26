@@ -19,7 +19,8 @@
       "pageUrl": "/stillness/",
       "repo": "hari45wavin/stillness-launcher",
       "repoUrl": "https://github.com/hari45wavin/stillness-launcher",
-      "downloadUrl": "https://github.com/hari45wavin/stillness-launcher/releases/latest/download/stillness-v1.0.0.apk",
+      "downloadUrl": "/stillness/download/",
+      "directApkUrl": "https://github.com/hari45wavin/stillness-launcher/releases/latest/download/stillness-v1.0.0.apk",
       "releaseUrl": "https://github.com/hari45wavin/stillness-launcher/releases/latest",
       "sha256": "af6485052d8e8689c326794972722e602a0749c6155bdd10356ea480d623b452",
       "minOs": "Android 8.0+ (API 26)"

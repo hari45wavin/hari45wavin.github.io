@@ -349,12 +349,12 @@
           const dl = document.createElement("a");
           dl.href = app.downloadUrl;
           dl.className = "btn btn-primary";
-          dl.textContent = "Download APK";
+          dl.textContent = "Download";
           const details = document.createElement("a");
           details.href = app.pageUrl;
           details.className = "btn btn-ghost";
-          details.textContent = "Details";
-          actions.append(dl, details);
+          details.textContent = "Explore";
+          actions.append(details, dl);
         } else {
           const open = document.createElement("a");
           open.href = app.pageUrl;

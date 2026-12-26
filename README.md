@@ -4,12 +4,10 @@ Static personal app hub for **Hariom Joshi**, hosted free on **GitHub Pages** an
 
 ## Structure
 
-- `index.html` — Profile homepage for Hariom Joshi with interactive flagship switcher, featured releases, bio, filterable project catalog, and low-priority desktop experiments
-- `stillness/index.html` — Dedicated Stillness product page (live interactive phone, `Slide to block`, features, FAQ)
-- `stillness/download/index.html` — Dedicated download & setup page (direct APK, SHA-256, release notes, permissions, Android 13+ setup & ADB command)
-- `attendance-tracker/index.html` — Dedicated Attendance Tracker showcase page (emerald/mint Theme.kt palette, live synced widget/notification demo, integer calculator, license)
-- `attendance-tracker/download/index.html` — Dedicated Attendance Tracker download page (v1.3.2 release APK, SHA-256, permissions, BYOK AI setup)
-- `archivetune/index.html` — Dedicated ArchiveTune Desktop page (`v1.2.0` Windows & Linux builds, SHA-256 digests, features, Linux dependency setup)
+- `index.html` + `css/hub.css` + `js/hub.js` — Hariom Joshi profile & hub (**`split-stage` / Newsprint & Brass**, `Besley` + `Libre Franklin`) featuring ArchiveTune Desktop first, authentic hobby/free-software letter, and chai support placements
+- `archivetune/index.html` + `archivetune/archivetune.css` + `archivetune/archivetune.js` — Dedicated ArchiveTune Desktop page (**`colour-chapters` / Mint & Pink**, `General Sans`) with interactive 5-band EQ, synced lyrics preview, `v1.2.0` builds, and chai strip
+- `stillness/index.html` + `stillness/download/index.html` — Dedicated Stillness launcher pages (**`product-performs`**, OLED Black + Warm Paper, `Schibsted Grotesk`)
+- `attendance-tracker/index.html` + `attendance-tracker/download/index.html` — Dedicated Attendance Tracker pages (**`Theme.kt`** Emerald / Mint, `Schibsted Grotesk`)
 - `404.html`, `robots.txt`, `sitemap.xml` — Error fallback and search indexing files
 - `data/apps.json` — Single catalog file powering the app hub (`tier`: `flagship`, `active`, or `experiment`)
 - `css/site.css` — Flat tonal OLED Black + Warm Paper theme system (`Schibsted Grotesk`)

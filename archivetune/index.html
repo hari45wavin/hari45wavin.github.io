@@ -3,265 +3,274 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ArchiveTune Desktop — Music Player for Windows &amp; Linux</title>
-  <meta name="description" content="Cross-platform desktop music player combining YouTube Music, Spotify playlist sync, local audio files, synced waterfall lyrics, LAN Together Mode, and Discord Rich Presence." />
+  <title>ArchiveTune Desktop — Windows &amp; Linux Music Player</title>
+  <meta name="description" content="Cross-platform music player for Windows and Linux with YouTube Music streaming, Spotify sync, local FLAC/MP3 libraries, synced lyrics, 5-band EQ, and LAN Together Mode." />
   <link rel="canonical" href="https://hari45wavin.github.io/archivetune/" />
   <meta property="og:title" content="ArchiveTune Desktop — Windows &amp; Linux Music Player" />
-  <meta property="og:description" content="YouTube Music streaming, Spotify sync, local files, synced lyrics, 5-band EQ, and LAN Together Mode. MIT open source." />
+  <meta property="og:description" content="YouTube Music streaming, Spotify sync, local files, synced lyrics, 5-band EQ, and LAN Together Mode. Free and MIT licensed." />
   <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="archivetune.css" />
 </head>
 <body>
-  <header class="site-header">
-    <a href="/" class="wordmark" aria-label="hari45wavin home">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
-        <circle cx="12" cy="12" r="2.8" fill="currentColor" />
-      </svg>
-      <span>hari45wavin</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="/">All apps</a>
-      <a href="#downloads">Downloads</a>
-      <a href="#features">Features</a>
-      <a href="#linux">Linux setup</a>
-    </nav>
-    <div class="header-actions">
-      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Warm Paper</button>
-      <a href="#downloads" class="btn btn-primary">Download</a>
+  <header class="at-header">
+    <div class="at-brand-group">
+      <a href="/archivetune/" class="at-logo">ArchiveTune</a>
+      <nav class="at-nav" aria-label="Primary">
+        <a href="/">All apps</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#room">Listening room</a>
+        <a href="#features">Features</a>
+      </nav>
     </div>
+    <a href="#downloads" class="at-cta-head">Get v1.2.0</a>
   </header>
 
   <main>
-    <section class="hero" aria-label="ArchiveTune Desktop overview">
-      <div class="hero-copy reveal">
-        <h1 class="hero-title">ArchiveTune for desktop</h1>
-        <p class="hero-sub">YouTube Music streaming, Spotify playlist sync, local audio libraries, and synced waterfall lyrics built for Windows and Linux.</p>
-        <div class="hero-cta-row">
-          <a href="#downloads" class="btn btn-primary">Get v1.2.0 builds</a>
-          <a href="https://github.com/hari45wavin/archivetune-desktop" class="text-link" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">→</span></a>
+    <!-- CHAPTER 1: MOSAIC MASTHEAD (CRISP WHITE) -->
+    <section class="ch-hero" aria-label="ArchiveTune Desktop overview">
+      <div class="mosaic-band" aria-hidden="true">
+        <div class="m-cell m-wide">
+          <img src="../assets/at-mist.jpg" alt="Tall monochrome waterfall mist" width="1400" height="900" />
         </div>
-        <p class="hero-meta">v1.2.0 · 1,162 release downloads · 12 GitHub stars · MIT License</p>
+        <div class="m-cell m-mint m-tall"></div>
+        <div class="m-cell m-pink"></div>
+        <div class="m-cell">
+          <img src="../assets/calm-sea.jpg" alt="Calm monochrome sea horizon" width="1400" height="900" />
+        </div>
+        <div class="m-cell m-ink m-hide-sm"></div>
+        <div class="m-cell m-green m-hide-sm"></div>
+        <div class="m-cell m-pink m-hide-sm"></div>
+        <div class="m-cell">
+          <img src="../assets/fog-trees.jpg" alt="Minimal trees fading into fog" width="1400" height="900" />
+        </div>
+        <div class="m-cell m-wide m-hide-sm">
+          <img src="../assets/still-coast.jpg" alt="Gulls by a quiet sea" width="1400" height="900" />
+        </div>
       </div>
 
-      <div class="hero-stage reveal">
-        <div class="hero-atmosphere" aria-hidden="true">
-          <img src="../assets/fog-trees.jpg" alt="Minimal treeline fading into morning fog" class="is-active" width="1400" height="900" />
-          <img src="../assets/pine-mist.jpg" alt="Pine forest dissolving into quiet mist" width="1400" height="900" loading="lazy" />
+      <div class="hero-axis">
+        <div class="hero-standfirst">
+          <p>YouTube Music, Spotify sync, local FLAC/MP3 libraries, and synced waterfall lyrics built for Windows and Linux.</p>
+          <div class="btn-row">
+            <a href="#downloads" class="btn btn-green"><span>Download <span data-at-version>v1.2.0</span></span></a>
+            <a href="https://github.com/hari45wavin/archivetune-desktop" class="btn btn-ink" target="_blank" rel="noopener">GitHub source</a>
+          </div>
+          <span class="hero-meta-line"><span data-at-downloads>1,162</span> release downloads · 12 GitHub stars · MIT License</span>
         </div>
 
-        <article class="spotlight-card" data-ui aria-label="ArchiveTune Desktop summary">
-          <div class="spotlight-top">
-            <h2 class="spotlight-name">v1.2.0</h2>
-            <span class="spotlight-badge">Windows &amp; Linux</span>
+        <h1 class="hero-title">ArchiveTune Desktop</h1>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: MINT DOWNLOADS + GRATITUDE CHAI STRIP -->
+    <section class="chapter ch-mint" id="downloads" aria-labelledby="dl-title">
+      <div class="ch-head reveal">
+        <h2 class="ch-title" id="dl-title">Pick your build</h2>
+        <p class="ch-lead">Pre-built Windows and Linux binaries straight from GitHub Releases. If it's free for me, it's free for you.</p>
+      </div>
+
+      <div class="dl-list reveal">
+        <article class="dl-band">
+          <div class="dl-plat">Windows · 103.5 MB</div>
+          <div>
+            <h3 class="dl-name">NSIS Installer (Setup.exe)</h3>
+            <p class="dl-sub">Standard Windows 10/11 installer with shortcuts · 534 downloads · SHA-256: 6b554f03…fb21a6</p>
           </div>
-          <p class="spotlight-desc">Built with Electron 33, React 18, TypeScript, native InnerTube networking, mpv IPC playback, and bundled yt-dlp fallback.</p>
-          <div class="spotlight-stats">
-            <div class="spotlight-stat">
-              <div class="spotlight-stat-k">Downloads</div>
-              <div class="spotlight-stat-v">1,162</div>
+          <a href="https://github.com/hari45wavin/archivetune-desktop/releases/download/v1.2.0/ArchiveTune.Setup.1.2.0.exe" class="btn btn-ink">Download</a>
+        </article>
+
+        <article class="dl-band">
+          <div class="dl-plat">Windows · 103.3 MB</div>
+          <div>
+            <h3 class="dl-name">Portable Executable (.exe)</h3>
+            <p class="dl-sub">Single file, zero installation · 419 downloads · SHA-256: b18e491d…b29fc</p>
+          </div>
+          <a href="https://github.com/hari45wavin/archivetune-desktop/releases/download/v1.2.0/ArchiveTune.1.2.0.exe" class="btn btn-paper">Download</a>
+        </article>
+
+        <article class="dl-band">
+          <div class="dl-plat">Linux x64 · 109.0 MB</div>
+          <div>
+            <h3 class="dl-name">AppImage</h3>
+            <p class="dl-sub">chmod +x and run anywhere · 167 downloads · SHA-256: 5da726dd…6953b</p>
+          </div>
+          <a href="https://github.com/hari45wavin/archivetune-desktop/releases/download/v1.2.0/ArchiveTune-1.2.0.AppImage" class="btn btn-ink">Download</a>
+        </article>
+
+        <article class="dl-band">
+          <div class="dl-plat">Linux x64 · 103.2 MB</div>
+          <div>
+            <h3 class="dl-name">Tarball (.tar.gz)</h3>
+            <p class="dl-sub">Extract and run directly · 42 downloads · SHA-256: 2675f6fa…3825</p>
+          </div>
+          <a href="https://github.com/hari45wavin/archivetune-desktop/releases/download/v1.2.0/archivetune-desktop-1.2.0.tar.gz" class="btn btn-paper">Download</a>
+        </article>
+      </div>
+
+      <div class="chai-strip reveal">
+        <p>ArchiveTune is free and MIT licensed. If it replaced your paid music app today, buy me a tea or coffee.</p>
+        <a href="https://buymeacoffee.com/hari45wavin" class="btn btn-green" target="_blank" rel="noopener" data-support-link>Buy me a chai</a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: PINK INTERACTIVE LISTENING ROOM (EQ + SYNCED LYRICS) -->
+    <section class="chapter ch-pink" id="room" aria-labelledby="room-title">
+      <div class="ch-head reveal">
+        <h2 class="ch-title" id="room-title">Tune the sound</h2>
+        <p class="ch-lead">Try the 5-band graphic equalizer presets and click any lyric line to preview synced click-to-seek playback.</p>
+      </div>
+
+      <div class="room-grid reveal">
+        <div class="room-panel" data-ui aria-label="Interactive 5-band equalizer">
+          <div class="room-top">
+            <h3>5-band Equalizer</h3>
+            <div class="preset-row" role="group" aria-label="EQ presets">
+              <button type="button" class="eq-preset is-active" data-eq-preset="flat">Flat</button>
+              <button type="button" class="eq-preset" data-eq-preset="bass">Bass</button>
+              <button type="button" class="eq-preset" data-eq-preset="vocal">Vocal</button>
+              <button type="button" class="eq-preset" data-eq-preset="night">Night</button>
             </div>
-            <div class="spotlight-stat">
-              <div class="spotlight-stat-k">Stars</div>
-              <div class="spotlight-stat-v">12</div>
+          </div>
+
+          <div class="eq-bands">
+            <div class="eq-band">
+              <span class="eq-val" id="eq-val-0">0 dB</span>
+              <div class="eq-bar-wrap"><div class="eq-bar-fill" id="eq-bar-0" style="height:50%;"></div></div>
+              <input type="range" class="eq-slider" min="-8" max="8" value="0" data-eq-idx="0" aria-label="60 Hz gain" />
+              <span class="eq-freq">60 Hz</span>
             </div>
-            <div class="spotlight-stat">
-              <div class="spotlight-stat-k">License</div>
-              <div class="spotlight-stat-v">MIT</div>
+            <div class="eq-band">
+              <span class="eq-val" id="eq-val-1">0 dB</span>
+              <div class="eq-bar-wrap"><div class="eq-bar-fill" id="eq-bar-1" style="height:50%;"></div></div>
+              <input type="range" class="eq-slider" min="-8" max="8" value="0" data-eq-idx="1" aria-label="230 Hz gain" />
+              <span class="eq-freq">230 Hz</span>
+            </div>
+            <div class="eq-band">
+              <span class="eq-val" id="eq-val-2">0 dB</span>
+              <div class="eq-bar-wrap"><div class="eq-bar-fill" id="eq-bar-2" style="height:50%;"></div></div>
+              <input type="range" class="eq-slider" min="-8" max="8" value="0" data-eq-idx="2" aria-label="910 Hz gain" />
+              <span class="eq-freq">910 Hz</span>
+            </div>
+            <div class="eq-band">
+              <span class="eq-val" id="eq-val-3">0 dB</span>
+              <div class="eq-bar-wrap"><div class="eq-bar-fill" id="eq-bar-3" style="height:50%;"></div></div>
+              <input type="range" class="eq-slider" min="-8" max="8" value="0" data-eq-idx="3" aria-label="3.6 kHz gain" />
+              <span class="eq-freq">3.6 kHz</span>
+            </div>
+            <div class="eq-band">
+              <span class="eq-val" id="eq-val-4">0 dB</span>
+              <div class="eq-bar-wrap"><div class="eq-bar-fill" id="eq-bar-4" style="height:50%;"></div></div>
+              <input type="range" class="eq-slider" min="-8" max="8" value="0" data-eq-idx="4" aria-label="14 kHz gain" />
+              <span class="eq-freq">14 kHz</span>
             </div>
           </div>
-          <div class="spotlight-actions">
-            <a href="https://github.com/hari45wavin/archivetune-desktop/releases/download/v1.2.0/ArchiveTune.Setup.1.2.0.exe" class="btn btn-primary">Windows Setup</a>
-            <a href="https://github.com/hari45wavin/archivetune-desktop/releases/download/v1.2.0/ArchiveTune-1.2.0.AppImage" class="btn btn-ghost">Linux AppImage</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="downloads" aria-labelledby="dl-title">
-      <div class="catalog-head reveal">
-        <h2 class="section-heading" id="dl-title">
-          <span>GitHub Releases v1.2.0</span>
-          Pick your platform
-        </h2>
-        <a href="https://github.com/hari45wavin/archivetune-desktop/releases/tag/v1.2.0" class="btn btn-dark" target="_blank" rel="noopener">All release notes</a>
-      </div>
-
-      <div class="app-bands reveal">
-        <article class="app-band">
-          <div class="app-band-meta">Windows · 103.5 MB</div>
-          <div>
-            <h3 class="app-band-title">NSIS Installer (Setup.exe)</h3>
-            <p class="app-band-desc">Standard Windows 10/11 installer with Start Menu shortcuts. 534 downloads · SHA-256: <code>6b554f03…fb21a6</code></p>
-          </div>
-          <div class="app-band-actions">
-            <a href="https://github.com/hari45wavin/archivetune-desktop/releases/download/v1.2.0/ArchiveTune.Setup.1.2.0.exe" class="btn btn-primary">Download</a>
-          </div>
-        </article>
-
-        <article class="app-band">
-          <div class="app-band-meta">Windows · 103.3 MB</div>
-          <div>
-            <h3 class="app-band-title">Portable Executable (.exe)</h3>
-            <p class="app-band-desc">Single standalone executable with no installation required. 419 downloads · SHA-256: <code>b18e491d…b29fc</code></p>
-          </div>
-          <div class="app-band-actions">
-            <a href="https://github.com/hari45wavin/archivetune-desktop/releases/download/v1.2.0/ArchiveTune.1.2.0.exe" class="btn btn-ghost">Download</a>
-          </div>
-        </article>
-
-        <article class="app-band">
-          <div class="app-band-meta">Linux x64 · 109.0 MB</div>
-          <div>
-            <h3 class="app-band-title">AppImage</h3>
-            <p class="app-band-desc">Run anywhere on Linux with <code>chmod +x</code>. 167 downloads · SHA-256: <code>5da726dd…6953b</code></p>
-          </div>
-          <div class="app-band-actions">
-            <a href="https://github.com/hari45wavin/archivetune-desktop/releases/download/v1.2.0/ArchiveTune-1.2.0.AppImage" class="btn btn-primary">Download</a>
-          </div>
-        </article>
-
-        <article class="app-band">
-          <div class="app-band-meta">Linux x64 · 103.2 MB</div>
-          <div>
-            <h3 class="app-band-title">Tarball (.tar.gz)</h3>
-            <p class="app-band-desc">Extract and launch directly on your desktop. 42 downloads · SHA-256: <code>2675f6fa…3825</code></p>
-          </div>
-          <div class="app-band-actions">
-            <a href="https://github.com/hari45wavin/archivetune-desktop/releases/download/v1.2.0/archivetune-desktop-1.2.0.tar.gz" class="btn btn-ghost">Download</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="features" aria-labelledby="at-feat-title">
-      <div class="catalog-head reveal">
-        <h2 class="section-heading" id="at-feat-title">
-          <span>Capabilities</span>
-          Built for daily listening
-        </h2>
-      </div>
-
-      <div class="detail-specs reveal">
-        <div class="spec-tile">
-          <div class="spec-k">Streaming</div>
-          <div class="spec-v">YouTube Music &amp; Spotify sync</div>
         </div>
-        <div class="spec-tile">
-          <div class="spec-k">Local library</div>
-          <div class="spec-v">MP3, FLAC, WAV, OGG, M4A, OPUS</div>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">Lyrics</div>
-          <div class="spec-v">Synced LRCLib + AI translation</div>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">LAN sync</div>
-          <div class="spec-v">Together Mode WebSocket host</div>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">Audio engine</div>
-          <div class="spec-v">mpv IPC, 5-band EQ &amp; crossfade</div>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">Extras</div>
-          <div class="spec-v">Podcasts, SponsorBlock &amp; Radio</div>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">Integrations</div>
-          <div class="spec-v">Discord RPC, MPRIS &amp; SMTC</div>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">Scrobbling</div>
-          <div class="spec-v">Last.fm &amp; ListenBrainz</div>
+
+        <div class="room-panel" data-ui aria-label="Interactive synced lyrics preview">
+          <div class="room-top">
+            <h3>Synced Lyrics</h3>
+            <span class="hero-meta-line" id="lyric-status">Click any line to seek</span>
+          </div>
+          <div class="lyrics-list">
+            <button type="button" class="lyric-line" data-lyric data-time="00:42" aria-pressed="false">
+              <span>Late night rain on the window pane</span><span class="lyric-time">00:42</span>
+            </button>
+            <button type="button" class="lyric-line is-active" data-lyric data-time="00:54" aria-pressed="true">
+              <span>Every playlist waiting in one place</span><span class="lyric-time">00:54</span>
+            </button>
+            <button type="button" class="lyric-line" data-lyric data-time="01:08" aria-pressed="false">
+              <span>No ads cutting through the chorus line</span><span class="lyric-time">01:08</span>
+            </button>
+            <button type="button" class="lyric-line" data-lyric data-time="01:21" aria-pressed="false">
+              <span>Just your speakers and a quiet room</span><span class="lyric-time">01:21</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="linux" aria-labelledby="linux-title">
-      <div class="catalog-head reveal">
-        <h2 class="section-heading" id="linux-title">
-          <span>Optional dependencies</span>
-          Linux playback setup
-        </h2>
+    <!-- CHAPTER 4: PAPER CAPABILITIES + LINUX SETUP -->
+    <section class="chapter ch-paper" id="features" aria-labelledby="cap-title">
+      <div class="ch-head reveal">
+        <h2 class="ch-title" id="cap-title">Built for listening</h2>
+        <p class="ch-lead">Electron 33, React 18, TypeScript, native InnerTube networking, mpv IPC audio, and bundled yt-dlp fallback.</p>
       </div>
-      <div class="hub-code-grid reveal">
-        <div class="spec-tile">
-          <div class="spec-k">Arch Linux / Omarchy</div>
-          <pre class="hub-pre"><code>sudo pacman -S mpv yt-dlp</code></pre>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">Ubuntu / Debian</div>
-          <pre class="hub-pre"><code>sudo apt install -y mpv yt-dlp</code></pre>
-        </div>
-        <div class="spec-tile">
-          <div class="spec-k">Fedora</div>
-          <pre class="hub-pre"><code>sudo dnf install -y mpv yt-dlp</code></pre>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" aria-label="ArchiveTune call to action">
-      <div class="cta-band reveal">
-        <div class="cta-copy">
-          <h2 class="section-heading">Listen anywhere</h2>
-          <p class="f-small" style="font-size: var(--step-body); margin: 0;">MIT open source. Grab the Windows installer, portable exe, or Linux AppImage straight from GitHub Releases.</p>
-          <div class="hero-cta-row">
-            <a href="#downloads" class="btn btn-primary">Jump to downloads</a>
-            <a href="/" class="text-link">All apps <span aria-hidden="true">→</span></a>
-          </div>
+      <div class="cap-grid reveal">
+        <article class="cap-tile is-mint">
+          <h3>YouTube Music</h3>
+          <p>Instant charts, search, Radio, and proxy-aware streaming via native InnerTube.</p>
+        </article>
+        <article class="cap-tile">
+          <h3>Spotify sync</h3>
+          <p>Import Liked Songs and full playlists resolved to high-fidelity streams.</p>
+        </article>
+        <article class="cap-tile is-pink">
+          <h3>Local library</h3>
+          <p>Fast directory scanning for MP3, FLAC, WAV, OGG, M4A, and OPUS with tags.</p>
+        </article>
+        <article class="cap-tile">
+          <h3>Together Mode</h3>
+          <p>Zero-dependency LAN WebSocket sync for listening together over Wi-Fi or VPN.</p>
+        </article>
+        <article class="cap-tile">
+          <h3>Podcasts &amp; RSS</h3>
+          <p>Search Apple Podcasts or add custom RSS feeds with episode streaming.</p>
+        </article>
+        <article class="cap-tile is-mint">
+          <h3>SponsorBlock</h3>
+          <p>Skip non-music intros automatically plus Last.fm and ListenBrainz scrobbling.</p>
+        </article>
+        <article class="cap-tile">
+          <h3>Desktop native</h3>
+          <p>Discord Rich Presence, Windows SMTC, Linux MPRIS, and system tray controls.</p>
+        </article>
+        <article class="cap-tile is-pink">
+          <h3>Portable backups</h3>
+          <p>M3U / M3U8 playlist import-export, listening stats, and JSON backups.</p>
+        </article>
+      </div>
+
+      <div class="linux-cmds reveal">
+        <div class="cmd-card">
+          <strong>Arch Linux / Omarchy</strong>
+          <pre><code>sudo pacman -S mpv yt-dlp</code></pre>
         </div>
-        <div class="cta-photo">
-          <img src="../assets/still-coast.jpg" alt="Gulls resting beside a still pale sea" width="1400" height="900" loading="lazy" />
+        <div class="cmd-card">
+          <strong>Ubuntu / Debian</strong>
+          <pre><code>sudo apt install -y mpv yt-dlp</code></pre>
+        </div>
+        <div class="cmd-card">
+          <strong>Fedora</strong>
+          <pre><code>sudo dnf install -y mpv yt-dlp</code></pre>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="tile-footer" aria-label="Footer">
-    <div class="f-tile f-statement reveal">
-      <p class="f-big" style="margin:0;">ArchiveTune Desktop — MIT License.</p>
-      <p class="f-small" style="margin:0;">Built by Hariom Joshi · Windows &amp; Linux companion inspired by ArchiveTune on Android.</p>
+  <!-- CHAPTER 5: DARK INVERTED CLOSE & NAME-FIRST FOOTER -->
+  <footer class="ch-dark" aria-label="Footer">
+    <p class="dark-wordmark">ArchiveTune</p>
+    <div class="dark-close-row">
+      <p>Built as a hobby by Hariom Joshi for everyone who wanted a clean desktop companion for Windows and Linux.</p>
+      <nav class="dark-links" aria-label="Footer navigation">
+        <a href="/">All apps</a>
+        <a href="/stillness/">Stillness</a>
+        <a href="/attendance-tracker/">Attendance Tracker</a>
+        <a href="https://github.com/hari45wavin/archivetune-desktop" target="_blank" rel="noopener">GitHub repo</a>
+        <a href="https://github.com/hari45wavin/archivetune-desktop/releases/tag/v1.2.0" target="_blank" rel="noopener">v1.2.0 notes</a>
+        <a href="https://buymeacoffee.com/hari45wavin" target="_blank" rel="noopener" data-support-link>Buy me a chai</a>
+      </nav>
     </div>
-
-    <div class="f-tile f-nav reveal">
-      <div class="f-small">Pages</div>
-      <ul>
-        <li><a href="/">App Hub</a></li>
-        <li><a href="/stillness/">Stillness</a></li>
-        <li><a href="/attendance-tracker/">Attendance Tracker</a></li>
-        <li><a href="/archivetune/">ArchiveTune</a></li>
-      </ul>
+    <div class="dark-bottom">
+      <span>MIT License · Built with Electron, React &amp; TypeScript</span>
+      <span>Photos: Jose Murillo, Hugo Kerr, Patrick Hendry, Jill Heyer (Unsplash / Picsum)</span>
     </div>
-
-    <div class="f-tile f-meta reveal">
-      <div class="f-small">Local time</div>
-      <div>
-        <div class="f-big" data-live-clock>09:42</div>
-        <div class="f-small" data-live-date>Sat, Dec 26</div>
-      </div>
-    </div>
-
-    <div class="f-tile f-email reveal">
-      <div class="f-small">Source &amp; issues</div>
-      <a href="https://github.com/hari45wavin/archivetune-desktop" class="f-big" target="_blank" rel="noopener">archivetune-desktop</a>
-    </div>
-
-    <div class="f-tile f-wordmark reveal">
-      <span>hari45wavin</span>
-    </div>
-
-    <a href="/" class="f-tile f-accent reveal">
-      <span class="f-accent-title">All apps</span>
-      <svg class="f-accent-arrow" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
-        <path d="M8 30L30 8M30 8H12M30 8V26" stroke="currentColor" stroke-width="3.5" stroke-linecap="square" />
-      </svg>
-    </a>
   </footer>
 
-  <script src="../js/site.js" defer></script>
+  <script src="archivetune.js" defer></script>
 </body>
 </html>

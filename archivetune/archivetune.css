@@ -1,0 +1,703 @@
+/* ArchiveTune Desktop — Colour Chapters / Mint & Pink
+ * Bespoke music-player identity (General Sans).
+ * Full-bleed flat color chapters meeting on hard edges — completely distinct from
+ * the Hub (Newsprint & Brass), Stillness (OLED Black), and Attendance (Emerald).
+ */
+
+:root {
+  --bg: #f8f8f8;
+  --surface: #ededed;
+  --ink: #0a0a0a;
+  --muted: #525252;
+  --accent: #1f6b3a;
+  --accent-ink: #ffffff;
+  --mint: #c3edce;
+  --pink: #f8c7c9;
+  --dark: #101010;
+  --dark-surface: #1d1d1d;
+  --dark-ink: #f8f8f8;
+  --dark-muted: #b8b8b8;
+
+  --font-sans: "General Sans", system-ui, -apple-system, sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* taste-skill-ignore */
+
+  --step-small: 0.875rem;
+  --step-body: 1.0625rem;
+  --step-lead: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+  --step-head: clamp(2rem, 1.4rem + 2.8vw, 3.6rem);
+  --step-display: clamp(2.8rem, 1.6rem + 5.6vw, 6.2rem);
+
+  --margin: clamp(16px, 3vw, 40px);
+  --radius: 2px;
+  --gap: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--step-body);
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: var(--font-code);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Top Bar — Flush ink block + Mint nav tab + Green action */
+.at-header {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.at-brand-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.at-logo {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.at-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 22px;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: var(--step-small);
+  font-weight: 500;
+}
+
+.at-nav a {
+  white-space: nowrap;
+}
+
+.at-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.at-cta-head {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 22px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--step-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Mosaic Masthead Hero (Chapter 1: Crisp White) */
+.ch-hero {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.mosaic-band {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: 170px 150px;
+  width: 100%;
+}
+
+.m-cell {
+  position: relative;
+  overflow: hidden;
+}
+
+.m-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.06);
+}
+
+.m-wide {
+  grid-column: span 2;
+}
+
+.m-tall {
+  grid-row: span 2;
+}
+
+.m-mint {
+  background: var(--mint);
+}
+
+.m-pink {
+  background: var(--pink);
+}
+
+.m-green {
+  background: var(--accent);
+}
+
+.m-ink {
+  background: var(--ink);
+}
+
+.hero-axis {
+  padding: clamp(40px, 6vw, 76px) var(--margin) clamp(56px, 7vw, 88px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: end;
+}
+
+.hero-standfirst {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 34ch;
+}
+
+.hero-standfirst p {
+  margin: 0;
+  font-size: var(--step-lead);
+  line-height: 1.4;
+}
+
+.hero-meta-line {
+  font-size: var(--step-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: var(--step-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: var(--radius);
+  font-size: var(--step-small);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms var(--ease), opacity 160ms var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-green {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-paper {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.btn-green:hover,
+.btn-ink:hover,
+.btn-paper:hover {
+  opacity: 0.9;
+}
+
+/* Chapter Common Wrapper */
+.chapter {
+  padding: clamp(64px, 9vw, 116px) var(--margin);
+  width: 100%;
+}
+
+.ch-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 24px clamp(24px, 5vw, 72px);
+  align-items: end;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.ch-title {
+  margin: 0;
+  font-size: var(--step-head);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+}
+
+.ch-lead {
+  margin: 0;
+  font-size: var(--step-lead);
+  line-height: 1.4;
+  max-width: 44ch;
+}
+
+/* Chapter 2: Mint Downloads + Gratitude Chai Bar */
+.ch-mint {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.dl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dl-band {
+  background: rgba(255, 255, 255, 0.56);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: minmax(140px, 0.25fr) minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  align-items: center;
+}
+
+.dl-plat {
+  font-size: var(--step-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dl-name {
+  margin: 0;
+  font-size: var(--step-lead);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dl-sub {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  color: #243b2c;
+  font-variant-numeric: tabular-nums;
+}
+
+.chai-strip {
+  margin-top: 28px;
+  padding: 22px 24px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.chai-strip p {
+  margin: 0;
+  font-size: var(--step-body);
+  max-width: 58ch;
+}
+
+/* Chapter 3: Pink Interactive Listening Room (5-band EQ + Synced Lyrics) */
+.ch-pink {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 12px;
+}
+
+.room-panel {
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: clamp(22px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.room-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.room-top h3 {
+  margin: 0;
+  font-size: var(--step-lead);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.eq-preset {
+  border: 0;
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--step-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.eq-preset.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.eq-bands {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.eq-band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.eq-val {
+  font-size: var(--step-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.eq-bar-wrap {
+  width: 100%;
+  height: 112px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: flex-end;
+  padding: 6px;
+}
+
+.eq-bar-fill {
+  width: 100%;
+  background: var(--accent);
+  border-radius: var(--radius);
+  transition: height 200ms var(--ease);
+}
+
+.eq-slider {
+  width: 100%;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.eq-freq {
+  font-size: var(--step-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Synced lyrics panel */
+.lyrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lyric-line {
+  text-align: left;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--step-body);
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.lyric-line.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.lyric-time {
+  font-size: var(--step-small);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+/* Chapter 4: White Capabilities Matrix */
+.ch-paper {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cap-tile {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 150px;
+}
+
+.cap-tile.is-mint {
+  background: var(--mint);
+}
+
+.cap-tile.is-pink {
+  background: var(--pink);
+}
+
+.cap-tile h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cap-tile p {
+  margin: 0;
+  font-size: 1rem;
+  color: #2b2b2b;
+}
+
+.linux-cmds {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cmd-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.cmd-card strong {
+  display: block;
+  font-size: var(--step-small);
+  margin-bottom: 6px;
+}
+
+.cmd-card pre {
+  margin: 0;
+  font-size: 0.95rem;
+  overflow-x: auto;
+}
+
+/* Chapter 5: Dark Inverted Close + Name-First Footer */
+.ch-dark {
+  background: var(--dark);
+  color: var(--dark-ink);
+  padding: clamp(72px, 10vw, 128px) var(--margin) clamp(32px, 4vw, 48px);
+}
+
+.dark-wordmark {
+  margin: 0;
+  font-size: clamp(2.8rem, 9.4vw, 8.8rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: var(--dark-ink);
+}
+
+.dark-close-row {
+  margin-top: clamp(40px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 32px clamp(24px, 5vw, 72px);
+  align-items: end;
+}
+
+.dark-close-row p {
+  margin: 0;
+  font-size: var(--step-lead);
+  color: var(--dark-muted);
+  max-width: 44ch;
+}
+
+.dark-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  font-size: var(--step-body);
+  font-weight: 500;
+}
+
+.dark-links a:hover {
+  color: var(--mint);
+}
+
+.dark-bottom {
+  margin-top: clamp(56px, 7vw, 88px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--step-small);
+  color: var(--dark-muted);
+}
+
+/* Reveal Motion */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 540ms var(--ease), transform 540ms var(--ease);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .eq-bar-fill {
+    transition: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero-axis,
+  .ch-head,
+  .room-grid,
+  .dark-close-row {
+    grid-template-columns: 1fr;
+  }
+  .cap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .linux-cmds {
+    grid-template-columns: 1fr;
+  }
+  .dl-band {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .at-nav {
+    display: none;
+  }
+  .mosaic-band {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 112px 98px;
+  }
+  .m-wide {
+    grid-column: span 2;
+  }
+  .m-tall {
+    grid-row: span 1;
+  }
+  .m-hide-sm {
+    display: none;
+  }
+  .cap-grid {
+    grid-template-columns: 1fr;
+  }
+  .eq-bands {
+    gap: 8px;
+  }
+  .eq-bar-wrap {
+    height: 82px;
+  }
+}
